@@ -324,13 +324,13 @@ export default function SignupPage() {
 
         <p className="mt-4 text-center font-body text-[10px] text-muted-foreground">
           By signing up you agree to our{" "}
-          <a href="#" className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
+          <Link href="/terms" className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
             Terms
-          </a>{" "}
+          </Link>{" "}
           and{" "}
-          <a href="#" className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
+          <Link href="/privacy" className="text-muted-foreground underline underline-offset-2 hover:text-foreground">
             Privacy
-          </a>
+          </Link>
         </p>
       </CardContent>
     </Card>
