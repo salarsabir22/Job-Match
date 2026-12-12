@@ -132,6 +132,7 @@ export function UniversityPanel() {
           </li>
         ))}
       </ul>
+      <p className="mt-4 text-[11px] text-[#55506b]/80">Sample figures for illustration.</p>
     </Frame>
   )
 }

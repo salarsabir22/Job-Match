@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google"
 import "./globals.css"
 import { Providers } from "@/components/providers"
 import { SpeedInsights } from "@vercel/speed-insights/next"
+import { SITE_ORIGIN } from "@/lib/site"
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -11,16 +12,19 @@ const outfit = Outfit({
 })
 
 export const metadata: Metadata = {
-  title: "swypejobs - Swipe Right on Your Dream Career",
+  metadataBase: new URL(SITE_ORIGIN),
+  title: "SwypeJobs — Swipe right on your career",
   description:
-    "The Tinder-style job platform connecting students and recruiters through mutual swipe-based matching, real-time chat, and community channels.",
+    "Swipe on jobs, match with employers and chat directly. SwypeJobs connects students, employers and university career offices.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "swypejobs - Swipe Right on Your Dream Career",
-    description:
-      "Swipe on jobs. Match with recruiters. Chat directly. No cold emails. No ghosting.",
+    title: "SwypeJobs — Swipe right on your career",
+    description: "Swipe on jobs. Match with employers. Chat directly. No cold emails. No ghosting.",
     type: "website",
+    siteName: "SwypeJobs",
+    url: SITE_ORIGIN,
   },
-  icons: { icon: "data:," },
+  twitter: { card: "summary_large_image" },
 }
 
 export const viewport: Viewport = {

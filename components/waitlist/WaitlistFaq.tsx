@@ -29,8 +29,8 @@ const faqs: { q: string; a: string }[] = [
     a: "We’re focused on early-career and campus-heavy hiring - internships and new grad roles are the sweet spot. Other full-time roles may appear as we grow.",
   },
   {
-    q: "When does early access open?",
-    a: "We’re onboarding in waves. Join the waitlist with your email and we’ll notify you once - no spam. Recruiters and universities can also reach out via Contact for partner timing.",
+    q: "Can I use swypejobs now?",
+    a: "Yes, at partner campuses: students and career offices there can sign in today. We’re opening campus by campus elsewhere. Leave your email and we’ll notify you once when yours goes live - no spam. Recruiters and universities can request a briefing for partner timing.",
   },
   {
     q: "How do recruiters get on swypejobs?",

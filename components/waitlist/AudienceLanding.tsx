@@ -21,11 +21,12 @@ import { WaitlistEarthCanvas } from "@/components/waitlist/WaitlistEarthCanvas"
 import { WaitlistFooter } from "@/components/waitlist/WaitlistFooter"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { BriefingRequest } from "@/components/waitlist/BriefingRequest"
 import { DASHBOARD_ORIGIN } from "@/lib/auth-sites"
 
 const CONTACT_MAIL = "mailto:hello@swypejobs.app"
 const RECRUITER_MAIL = "mailto:hello@swypejobs.app?subject=Recruiter%20inquiry"
-const UNIVERSITY_MAIL = "mailto:hello@swypejobs.app?subject=University%20partnership"
+const BRIEFING_HREF = "#briefing"
 
 type Audience = "university" | "corporate"
 
@@ -68,7 +69,7 @@ const university: PageCopy = {
     "swypejobs sits beside career services. Students opt in. Employers only talk after a mutual match. You keep the advising relationship — we handle discovery, intent, and the conversation tied to the role.",
   chips: ["Student opt-in", "Mutual match before chat", "Partnership reporting"],
   ctaLabel: "Request a partnership briefing",
-  ctaHref: UNIVERSITY_MAIL,
+  ctaHref: BRIEFING_HREF,
   problemKicker: "The gap on campus",
   problemTitle: "Portals collect applications. They do not tell you who actually wants the role.",
   problemLede:
@@ -349,6 +350,36 @@ function Cta({
   className?: string
 }) {
   const reduce = useReducedMotion()
+  // University CTAs open the briefing form instead of a mailto: link (QA WEB-1).
+  if (href === BRIEFING_HREF) {
+    return (
+      <BriefingRequest>
+        <motion.button
+          type="button"
+          whileHover={reduce ? undefined : { y: -2, scale: 1.02 }}
+          whileTap={reduce ? undefined : { scale: 0.98 }}
+          transition={{ duration: 0.22, ease: easeOutExpo }}
+          className={cn(
+            "inline-flex items-center gap-2 rounded-full px-6 py-3 text-[14px] font-semibold tracking-[-0.02em]",
+            light
+              ? "bg-white text-[#050506] hover:bg-white/92"
+              : "bg-[var(--waitlist-blue)] text-white shadow-[0_4px_18px_rgba(30,58,95,0.35)] hover:bg-[var(--waitlist-blue-hover)]",
+            className
+          )}
+        >
+          {children}
+          <motion.span
+            className="text-[1.1em] font-light leading-none opacity-90"
+            aria-hidden
+            animate={reduce ? undefined : { x: [0, 3, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+          >
+            ›
+          </motion.span>
+        </motion.button>
+      </BriefingRequest>
+    )
+  }
   return (
     <motion.a
       href={href}
@@ -405,7 +436,7 @@ function PartnerHeroMockup({ variant }: { variant: "university" | "recruiter" })
           </p>
         </div>
         <span className="rounded-full bg-[var(--waitlist-blue)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--waitlist-blue)]">
-          Live
+          Sample
         </span>
       </div>
       <ul className="mt-5 divide-y divide-black/[0.06]">

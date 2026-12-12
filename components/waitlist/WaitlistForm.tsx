@@ -40,10 +40,11 @@ import { UniversityPanel } from "@/components/waitlist/ProductPanels"
 import { BentoGrid, BuiltForBand, PersonaTabs } from "@/components/waitlist/Showcase"
 import { SwipeDeck } from "@/components/waitlist/SwipeDeck"
 import { Rise } from "@/components/waitlist/lp-ui"
+import { BriefingRequest } from "@/components/waitlist/BriefingRequest"
 import { cn } from "@/lib/utils"
+import { DASHBOARD_ORIGIN } from "@/lib/auth-sites"
 
 const CONTACT = "mailto:hello@swypejobs.app"
-const UNIVERSITY_MAIL = "mailto:hello@swypejobs.app?subject=University%20partnership"
 const YEAR = new Date().getFullYear()
 
 const formShake = {
@@ -134,8 +135,8 @@ function Signup({ id, audience }: { id: string; audience: HeroMode }) {
             <p className="mt-2 text-[1.5rem] font-semibold tracking-[-0.035em]">You’re on the list.</p>
             <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-muted-foreground">
               {confirmationEmailSent
-                ? "We sent a confirmation. We’ll email you again when your wave opens."
-                : "We’ll email you when your wave opens."}
+                ? "We sent a confirmation. We’ll email you again when your campus goes live."
+                : "We’ll email you when your campus goes live."}
             </p>
                   </motion.div>
                 ) : (
@@ -248,7 +249,13 @@ export function WaitlistForm() {
           </NavigationMenu>
 
           <div className="flex items-center gap-2">
-            <Button asChild className="h-9 bg-primary px-4 text-[13px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">
+            <a
+              href={`${DASHBOARD_ORIGIN}/login`}
+              className="hidden h-9 items-center rounded-full px-3 text-[14px] font-medium text-muted-foreground hover:text-foreground sm:inline-flex"
+            >
+              Sign in
+            </a>
+            <Button asChild className="h-9 min-w-[9.5rem] bg-primary px-4 text-[13px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">
               <a href="#early-access">{mode === "campus" ? "Request a briefing" : "Join waitlist"}</a>
             </Button>
             <Sheet>
@@ -281,6 +288,16 @@ export function WaitlistForm() {
                     </SheetClose>
                   ))}
                 </nav>
+                <div className="mt-8 flex flex-col gap-3">
+                  <SheetClose asChild>
+                    <Button asChild className="h-11 bg-primary text-[15px] font-semibold text-white">
+                      <a href="#early-access">{mode === "campus" ? "Request a briefing" : "Join waitlist"}</a>
+                    </Button>
+                  </SheetClose>
+                  <Button asChild variant="outline" className="h-11 text-[15px] font-medium">
+                    <a href={`${DASHBOARD_ORIGIN}/login`}>Sign in</a>
+                  </Button>
+                </div>
               </SheetContent>
             </Sheet>
           </div>
@@ -345,15 +362,19 @@ export function WaitlistForm() {
             <div className="lp-area-form">
               {mode === "campus" ? (
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                  <Button asChild className="h-12 bg-primary px-6 text-[15px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">
-                    <a href={UNIVERSITY_MAIL}>Request a briefing</a>
-                  </Button>
+                  <BriefingRequest>
+                    <Button type="button" className="h-12 bg-primary px-6 text-[15px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">Request a briefing</Button>
+                  </BriefingRequest>
                 </div>
               ) : (
                 <Signup id="waitlist-email" audience={mode} />
               )}
               <p className="mt-6 text-[14px] text-muted-foreground">
-                <span className="font-semibold text-foreground">600+</span> students and recruiters are already on the list.
+                Already live at partner campuses.{" "}
+                <a href="/login" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                  Sign in
+                </a>{" "}
+                if your university is on swypejobs.
               </p>
             </div>
           </div>
@@ -515,9 +536,9 @@ export function WaitlistForm() {
             </div>
             {mode === "campus" ? (
               <div>
-                <Button asChild className="h-12 bg-primary px-6 text-[15px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">
-                  <a href={UNIVERSITY_MAIL}>Request a briefing</a>
-                </Button>
+                <BriefingRequest>
+                  <Button type="button" className="h-12 bg-primary px-6 text-[15px] font-semibold text-white hover:bg-[var(--clearpath-navy-hover)]">Request a briefing</Button>
+                </BriefingRequest>
               </div>
             ) : (
               <Signup id="waitlist-email-cta" audience={mode} />

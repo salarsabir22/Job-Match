@@ -112,8 +112,8 @@ export const faqsByMode: Record<HeroMode, { q: string; a: string }[]> = {
       a: "The focus is early-career and campus-heavy hiring: internships and new-grad roles. Other full-time roles may appear as we grow.",
     },
     {
-      q: "When does early access open?",
-      a: "We are onboarding in waves. Join the waitlist and we will email you once when your wave opens.",
+      q: "Can I use it now?",
+      a: "Yes, if your university is a partner campus: sign in with your university account. Elsewhere we are opening campus by campus. Leave your email and we will write once when yours goes live.",
     },
   ],
   people: [
@@ -181,13 +181,19 @@ export const platformCopy: Record<HeroMode, string> = {
   campus: "What a career office actually gets from a pilot.",
 }
 
+// Persona hashes use a "for-" prefix so they never match a section id on the page
+// (#candidates used to scroll shared links to the middle of the page — QA WEB-1).
 export const audienceHash: Record<HeroMode, string> = {
-  jobs: "#candidates",
-  people: "#recruiters",
-  campus: "#universities",
+  jobs: "#for-candidates",
+  people: "#for-recruiters",
+  campus: "#for-universities",
 }
 
 export const modeFromHash: Record<string, HeroMode> = {
+  "#for-candidates": "jobs",
+  "#for-recruiters": "people",
+  "#for-universities": "campus",
+  // Old shared links keep picking the right persona.
   "#candidates": "jobs",
   "#recruiters": "people",
   "#universities": "campus",

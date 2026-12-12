@@ -4,10 +4,10 @@ import { Button } from "@/components/ui/button"
 import { QAAccordion, type AccordionItemData } from "@/components/waitlist/Accordion"
 import type { HeroMode } from "@/components/waitlist/landing-mode"
 import { CandidatePanel, RecruiterPanel, UniversityPanel } from "@/components/waitlist/ProductPanels"
+import { BriefingRequest } from "@/components/waitlist/BriefingRequest"
 import { Rise } from "@/components/waitlist/lp-ui"
 
 const RECRUITER_MAIL = "mailto:hello@swypejobs.app?subject=Recruiter%20inquiry"
-const UNIVERSITY_MAIL = "mailto:hello@swypejobs.app?subject=University%20partnership"
 
 const candidateItems: AccordionItemData[] = [
   {
@@ -111,9 +111,9 @@ export function AudienceBlocks({ mode }: { mode: HeroMode }) {
             </p>
             <QAAccordion items={universityItems} className="mt-8" />
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <Button asChild className="h-11 px-6 text-[14px] font-semibold">
-                <a href={UNIVERSITY_MAIL}>Request a briefing</a>
-              </Button>
+              <BriefingRequest>
+                <Button type="button" className="h-11 px-6 text-[14px] font-semibold">Request a briefing</Button>
+              </BriefingRequest>
             </div>
           </Rise>
           <Rise>
