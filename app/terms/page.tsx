@@ -1,4 +1,4 @@
-import Link from "next/link"
+import { LegalPage, type LegalSection } from "@/components/site/LegalPage"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -7,11 +7,7 @@ export const metadata: Metadata = {
     "The rules for using SwypeJobs as a job seeker, alumnus, employer or university.",
 }
 
-type Section = {
-  id: string
-  heading: string
-  paragraphs: string[]
-}
+type Section = LegalSection
 
 const sections: Section[] = [
   {
@@ -163,70 +159,13 @@ const sections: Section[] = [
 
 export default function TermsPage() {
   return (
-    <main className="min-h-[50vh] bg-white px-5 py-16 text-black">
-      <div className="mx-auto max-w-3xl">
-        <p className="text-xs font-medium uppercase tracking-[0.18em] text-black/40">Legal</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Terms of Service</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/60">
-          The rules for using SwypeJobs as a job seeker, alumnus, employer or university.
-        </p>
-        <p className="mt-3 text-xs text-black/40">
-          Last updated: 19 November 2026 &nbsp;|&nbsp; Website: swypejobs.app
-        </p>
-
-        <nav aria-label="Contents" className="mt-10 rounded-xl border border-black/10 bg-black/[0.02] p-5">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/40">On this page</p>
-          <ol className="mt-3 grid gap-x-8 gap-y-1.5 text-sm text-black/60 sm:grid-cols-2">
-            {sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className="hover:text-black hover:underline underline-offset-2">
-                  {section.heading}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <div className="mt-12 space-y-10">
-          {sections.map((section) => (
-            <section key={section.id} id={section.id} className="scroll-mt-24">
-              <h2 className="text-lg font-semibold tracking-tight">{section.heading}</h2>
-              <div className="mt-3 space-y-3">
-                {section.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="text-sm leading-relaxed text-black/60">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        <div className="mt-12 rounded-xl border border-black/10 p-5 text-sm leading-relaxed text-black/60">
-          Legal notices:{" "}
-          <a href="mailto:legal@swypejobs.app" className="underline underline-offset-2 hover:text-black">
-            legal@swypejobs.app
-          </a>
-          . Support:{" "}
-          <a href="mailto:hello@swypejobs.app" className="underline underline-offset-2 hover:text-black">
-            hello@swypejobs.app
-          </a>
-          . Website:{" "}
-          <a
-            href="https://swypejobs.app"
-            className="underline underline-offset-2 hover:text-black"
-            target="_blank"
-            rel="noreferrer"
-          >
-            https://swypejobs.app
-          </a>
-          .
-        </div>
-
-        <Link href="/" className="mt-8 inline-block text-sm font-medium text-black/50 hover:text-black">
-          ← Back home
-        </Link>
-      </div>
-    </main>
+    <LegalPage
+      title="Terms of service"
+      intro="The rules for using SwypeJobs as a job seeker, alumnus, employer or university."
+      updated="19 November 2026"
+      other={{ href: "/privacy", label: "Read our privacy policy" }}
+      sections={sections}
+      contact={{ label: "Legal notices:", email: "legal@swypejobs.app" }}
+    />
   )
 }

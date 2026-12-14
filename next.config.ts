@@ -4,6 +4,13 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["framer-motion", "@tanstack/react-query"],
   },
+  async redirects() {
+    // Dec 2026 redesign: the old audience pages moved.
+    return [
+      { source: "/universities", destination: "/career-centers", permanent: true },
+      { source: "/corporates", destination: "/employers", permanent: true },
+    ]
+  },
   images: {
     remotePatterns: [
       {

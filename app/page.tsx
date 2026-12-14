@@ -1,6 +1,6 @@
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
-import { WaitlistForm } from "@/components/waitlist/WaitlistForm"
+import { HomeLanding } from "@/components/site/HomeLanding"
 import { DASHBOARD_ORIGIN } from "@/lib/auth-sites"
 import { createClient } from "@/lib/supabase/server"
 import {
@@ -71,5 +71,5 @@ export default async function HomePage({
     )
   }
 
-  return <WaitlistForm />
+  return <HomeLanding />
 }

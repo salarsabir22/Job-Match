@@ -65,6 +65,11 @@ function isMarketingPath(path: string) {
     p === "/waitlist" ||
     p === "/universities" ||
     p === "/corporates" ||
+    p === "/job-seekers" ||
+    p === "/career-centers" ||
+    p === "/our-story" ||
+    p === "/employers" ||
+    p.startsWith("/employers/") ||
     p === "/privacy" ||
     p === "/terms" ||
     p === "/login" ||
