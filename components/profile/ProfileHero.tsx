@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef, useState, type ReactNode } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useRouter } from "next/navigation"
 import { Camera, Loader2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
@@ -44,6 +44,9 @@ export function ProfileHero({
   const [cover, setCover] = useState(coverUrl || "")
   const [photo, setPhoto] = useState(avatarUrl || "")
   const [busy, setBusy] = useState<"cover" | "photo" | null>(null)
+
+  useEffect(() => setCover(coverUrl || ""), [coverUrl])
+  useEffect(() => setPhoto(avatarUrl || ""), [avatarUrl])
 
   const upload = async (kind: "cover" | "photo", file: File) => {
     if (!file.type.startsWith("image/")) {

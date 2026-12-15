@@ -163,7 +163,7 @@ export default function LoginPage() {
       <form onSubmit={handleLogin} noValidate className="space-y-4">
         {/* Email */}
         <div className="space-y-1.5">
-          <Label htmlFor="login-email">Email address</Label>
+          <Label htmlFor="login-email">Email address <span className="text-destructive" aria-hidden>*</span></Label>
           <Input
             id="login-email"
             type="email"
@@ -181,7 +181,7 @@ export default function LoginPage() {
         {/* Password */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between gap-2">
-            <Label htmlFor="login-password">Password</Label>
+            <Label htmlFor="login-password">Password <span className="text-destructive" aria-hidden>*</span></Label>
             <Link href="/forgot-password" className="font-body text-xs text-primary hover:opacity-80 transition-colors">
               Forgot password
             </Link>

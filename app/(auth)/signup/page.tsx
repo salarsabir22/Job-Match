@@ -244,7 +244,7 @@ export default function SignupPage() {
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="signup-email">Email address</Label>
+            <Label htmlFor="signup-email">Email address <span className="text-destructive" aria-hidden>*</span></Label>
             <Input
               id="signup-email"
               type="email"
