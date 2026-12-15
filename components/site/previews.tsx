@@ -27,7 +27,7 @@ function Window({
   return (
     <div
       className={cn(
-        "flex w-full max-w-[600px] overflow-hidden rounded-[14px] border border-sj-line bg-sj-page text-left text-sj-ink shadow-[0_30px_60px_rgba(20,8,80,.18)]",
+        "flex w-full max-w-[600px] overflow-hidden rounded-[14px] border border-sj-line bg-[#F8F8F6] text-left text-sj-ink shadow-[0_30px_60px_rgba(20,8,80,.18)]",
         className
       )}
     >
