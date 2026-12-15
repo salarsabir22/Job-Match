@@ -145,7 +145,7 @@ export function SwipeDemo() {
                   Pass
                 </span>
                 <span className="mt-[26px] text-[13px] text-sj-muted">{job.meta}</span>
-                <span className="mb-1 mt-2 font-display text-[22px] font-semibold tracking-[-0.02em]">{job.title}</span>
+                <span className="mb-1 mt-2 font-display text-[18px] font-semibold tracking-[-0.02em]">{job.title}</span>
                 <span className="text-[13px] leading-normal text-sj-muted">
                   {job.co}
                   <br />
@@ -158,7 +158,7 @@ export function SwipeDemo() {
                     </span>
                   ))}
                 </span>
-                <span className="mt-auto text-[15px] font-semibold">{job.foot}</span>
+                <span className="mt-auto text-sm font-semibold">{job.foot}</span>
               </div>
             )
           })}
@@ -193,7 +193,7 @@ export function SwipeDemo() {
           </span>
         </div>
       </div>
-      <p className="m-0 flex items-center gap-2.5 text-[15px] text-sj-muted">
+      <p className="m-0 flex items-center gap-2.5 text-sm text-sj-muted">
         <span className="sj-nudge inline-block">←</span>Try it: drag the card left or right, or tap ✕ and ✓
         <span className="sj-nudge inline-block [animation-direction:reverse]">→</span>
       </p>

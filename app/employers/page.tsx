@@ -71,8 +71,8 @@ export default function EmployersPage() {
                 <Icon className="h-[26px] w-[26px] text-sj-violet" strokeWidth={1.8} />
               </span>
               <span className="mt-2 text-[13px] font-semibold text-sj-muted">{kicker}</span>
-              <span className="font-display text-[28px] font-bold tracking-[-0.03em]">{title}</span>
-              <span className="text-[15px] text-sj-muted">{text}</span>
+              <span className="font-display text-[24px] font-bold tracking-[-0.03em]">{title}</span>
+              <span className="text-sm text-sj-muted">{text}</span>
               <span className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sj-violet-deep">
                 Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </span>

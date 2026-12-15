@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/career-centers" },
 }
 
-const pillCls = "inline-flex items-center justify-center rounded-full font-semibold transition-colors h-14 px-[30px] text-base"
+const pillCls = "inline-flex items-center justify-center rounded-full font-semibold transition-colors h-12 px-[30px] text-base"
 
 function PartnerButton() {
   return (
@@ -59,7 +59,7 @@ export default function CareerCentersPage() {
       <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 pb-10 pt-14 sm:pt-[104px]">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
           <span className="text-sm font-semibold text-sj-violet-deep">For career centers</span>
-          <h1 className="m-0 font-display text-[44px] font-bold leading-none tracking-[-0.045em] sm:text-[64px]">Get every student hired.</h1>
+          <h1 className="m-0 font-display text-[38px] font-bold leading-none tracking-[-0.045em] sm:text-[56px]">Get every student hired.</h1>
           <p className="m-0 max-w-[540px] text-xl leading-normal text-sj-ink-2">
             One app for jobs, events, advising and reports. Your students&apos; data is our top priority.
           </p>
@@ -190,7 +190,7 @@ export default function CareerCentersPage() {
             <tbody>
               {VISIBILITY.map(([info, seen]) => (
                 <tr key={info} className="border-t border-sj-line">
-                  <td className="px-6 py-4 text-[15px] font-medium">{info}</td>
+                  <td className="px-6 py-4 text-sm font-medium">{info}</td>
                   <td className={`px-6 py-4 text-[15px] ${seen === "Never" ? "font-semibold text-sj-green" : "text-sj-muted"}`}>{seen}</td>
                 </tr>
               ))}
@@ -221,8 +221,8 @@ export default function CareerCentersPage() {
       <Band tone="lime" id="contact">
         <div className="flex flex-wrap items-center justify-between gap-8">
           <div className="flex max-w-[680px] flex-col gap-3.5">
-            <h2 className="m-0 font-display text-[40px] font-bold leading-none tracking-[-0.045em] sm:text-[56px]">Put your students to work.</h2>
-            <p className="m-0 text-[19px] text-[#27272A]">Setup is free. Live in two weeks.</p>
+            <h2 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[48px]">Put your students to work.</h2>
+            <p className="m-0 text-[16px] text-[#27272A]">Setup is free. Live in two weeks.</p>
           </div>
           <PartnerButton />
         </div>

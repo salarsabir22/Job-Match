@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 
 export type SiteSection = "home" | "seekers" | "employers" | "centers" | "team" | ""
 
-const linkCls = "px-1 py-2 text-[15px] font-medium transition-colors hover:text-sj-ink"
+const linkCls = "px-1 py-2 text-sm font-medium transition-colors hover:text-sj-ink"
 
 export function SiteHeader({ active = "" }: { active?: SiteSection }) {
   const [open, setOpen] = useState(false)
@@ -54,7 +54,7 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              className={cn("inline-flex items-center gap-1.5 px-1 py-2 text-[15px] font-medium hover:text-sj-ink", tone("employers"))}
+              className={cn("inline-flex items-center gap-1.5 px-1 py-2 text-sm font-medium hover:text-sj-ink", tone("employers"))}
             >
               Employers
               <ChevronDown className={cn("h-3 w-3 transition-transform", open && "rotate-180")} strokeWidth={2.4} />
@@ -88,7 +88,7 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
           </Link>
           <Link
             href={SITE.signup}
-            className="inline-flex h-11 items-center rounded-full bg-sj-ink px-[22px] text-[15px] font-semibold text-white hover:text-white"
+            className="inline-flex h-10 items-center rounded-full bg-sj-ink px-[22px] text-sm font-semibold text-white hover:text-white"
           >
             Sign up
           </Link>

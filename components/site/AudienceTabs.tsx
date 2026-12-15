@@ -59,7 +59,7 @@ export function AudienceTabs() {
       <div id="aud-panel" role="tabpanel" aria-labelledby={`aud-tab-${tab}`} className="flex flex-wrap items-center gap-14">
         <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-[18px]">
           <span className="text-sm font-semibold text-sj-lime">{t.eyebrow}</span>
-          <h3 className="m-0 font-display text-[36px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[44px]">{t.title}</h3>
+          <h3 className="m-0 font-display text-[30px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[38px]">{t.title}</h3>
           <p className="m-0 text-lg text-[#E4DDFF]">{t.lede}</p>
           <Checklist items={t.items} tone="lime" />
           <div className="pt-1.5">

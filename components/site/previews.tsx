@@ -58,7 +58,7 @@ function Window({
 function Title({ children, sub }: { children: React.ReactNode; sub?: string }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="font-display text-[17px] font-bold tracking-[-0.02em]">{children}</span>
+      <span className="font-display text-[14px] font-bold tracking-[-0.02em]">{children}</span>
       {sub ? <span className="text-[10px] text-sj-muted">{sub}</span> : null}
     </div>
   )

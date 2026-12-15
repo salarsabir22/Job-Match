@@ -121,7 +121,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => save(analytics, marketing)}
-            className="h-11 flex-1 rounded-full bg-sj-ink font-semibold text-white"
+            className="h-10 flex-1 rounded-full bg-sj-ink font-semibold text-white"
           >
             Save choices
           </button>
@@ -130,14 +130,14 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => save(false, false)}
-              className="h-11 flex-1 rounded-full border border-sj-line-2 bg-white font-semibold"
+              className="h-10 flex-1 rounded-full border border-sj-line-2 bg-white font-semibold"
             >
               Reject
             </button>
             <button
               type="button"
               onClick={() => save(true, true)}
-              className="h-11 flex-1 rounded-full bg-sj-ink font-semibold text-white"
+              className="h-10 flex-1 rounded-full bg-sj-ink font-semibold text-white"
             >
               Accept all
             </button>

@@ -33,7 +33,7 @@ export function Band({
   return (
     <section id={id} className={cn("px-2 sm:px-4", first ? "pt-3" : "py-3", className)}>
       <div className={cn("relative mx-auto max-w-[1408px] overflow-hidden rounded-[28px] sm:rounded-[40px]", BAND_BG[tone])}>
-        <div className={cn("relative mx-auto flex max-w-[1240px] flex-col gap-11 px-6 py-16 sm:px-14 sm:py-[88px]", innerClassName)}>
+        <div className={cn("relative mx-auto flex max-w-[1240px] flex-col gap-11 px-6 py-14 sm:px-14 sm:py-[88px]", innerClassName)}>
           {children}
         </div>
       </div>
@@ -44,7 +44,7 @@ export function Band({
 /** Plain (no background) section on the page colour. */
 export function Section({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section id={id} className={cn("mx-auto flex max-w-[1240px] flex-col gap-10 px-5 py-16 sm:px-8", className)}>
+    <section id={id} className={cn("mx-auto flex max-w-[1240px] flex-col gap-10 px-5 py-14 sm:px-8", className)}>
       {children}
     </section>
   )
@@ -60,7 +60,7 @@ export function Eyebrow({ children, tone = "violet" }: { children: React.ReactNo
 
 export function H2({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <h2 className={cn("m-0 font-display text-[34px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[48px]", className)}>
+    <h2 className={cn("m-0 font-display text-[30px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[42px]", className)}>
       {children}
     </h2>
   )
@@ -115,7 +115,7 @@ export function PillLink({
 }) {
   const cls = cn(
     "inline-flex items-center justify-center rounded-full font-semibold transition-colors",
-    size === "lg" ? "h-14 px-[30px] text-base" : "h-[54px] px-7 text-base",
+    size === "lg" ? "h-12 px-[30px] text-base" : "h-[54px] px-7 text-base",
     PILL[variant],
     className
   )
@@ -139,7 +139,7 @@ export function Checklist({ items, tone = "violet" }: { items: string[]; tone?: 
   return (
     <ul className="m-0 flex list-none flex-col gap-3 p-0">
       {items.map((item) => (
-        <li key={item} className="flex gap-2.5 text-[17px]">
+        <li key={item} className="flex gap-2.5 text-[14px]">
           <Check
             className={cn("mt-0.5 h-[22px] w-[22px] shrink-0", tone === "lime" ? "text-sj-lime" : "text-sj-violet")}
             strokeWidth={2.4}
@@ -204,7 +204,7 @@ export function Split({
   reverse?: boolean
 }) {
   return (
-    <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-5 py-16 sm:px-8">
+    <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-5 py-14 sm:px-8">
       <div className={cn("flex min-w-0 flex-[1_1_360px] flex-col gap-[18px]", reverse && "lg:order-2")}>
         <Eyebrow>{eyebrow}</Eyebrow>
         <H2>{title}</H2>
@@ -243,7 +243,7 @@ export function IconGrid({
           </span>
           {eyebrow ? <span className="text-[13px] font-semibold text-sj-muted">{eyebrow}</span> : null}
           <span className="text-xl font-bold">{title}</span>
-          <span className="text-[15px] text-sj-muted">{text}</span>
+          <span className="text-sm text-sj-muted">{text}</span>
         </div>
       ))}
     </div>
@@ -258,9 +258,9 @@ export function StatCards({ items }: { items: { big: string; title: string; text
           key={s.title}
           className="flex flex-col gap-2 rounded-[28px] border border-sj-line bg-white p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
         >
-          <span className="font-display text-[56px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{s.big}</span>
+          <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{s.big}</span>
           <span className="text-xl font-bold">{s.title}</span>
-          <span className="text-[15px] text-sj-muted">{s.text}</span>
+          <span className="text-sm text-sj-muted">{s.text}</span>
         </div>
       ))}
     </div>
@@ -273,8 +273,8 @@ export function Steps({ items }: { items: { title: string; text: string }[] }) {
       {items.map((s, i) => (
         <div key={s.title} className="flex flex-col gap-2.5 rounded-[22px] bg-white p-7">
           <span className="text-[13px] font-semibold text-sj-violet-deep">Step {i + 1}</span>
-          <span className="font-display text-[26px] font-bold tracking-[-0.03em]">{s.title}</span>
-          <span className="text-[15px] text-sj-muted">{s.text}</span>
+          <span className="font-display text-[22px] font-bold tracking-[-0.03em]">{s.title}</span>
+          <span className="text-sm text-sj-muted">{s.text}</span>
         </div>
       ))}
     </div>
@@ -302,11 +302,11 @@ export function Plans({ plans }: { plans: Plan[] }) {
           )}
         >
           <span className={cn("text-sm font-semibold", p.featured ? "text-sj-lime" : "text-sj-violet-deep")}>{p.name}</span>
-          <span className="font-display text-[40px] font-bold leading-none tracking-[-0.04em]">{p.price}</span>
-          <span className={cn("text-[15px]", p.featured ? "text-white/70" : "text-sj-muted")}>{p.note}</span>
+          <span className="font-display text-[34px] font-bold leading-none tracking-[-0.04em]">{p.price}</span>
+          <span className={cn("text-sm", p.featured ? "text-white/70" : "text-sj-muted")}>{p.note}</span>
           <ul className="my-2 flex list-none flex-col gap-2.5 p-0">
             {p.items.map((item) => (
-              <li key={item} className="flex gap-2.5 text-[15px]">
+              <li key={item} className="flex gap-2.5 text-sm">
                 <Check className={cn("h-5 w-5 shrink-0", p.featured ? "text-sj-lime" : "text-sj-violet")} strokeWidth={2.4} />
                 {item}
               </li>
@@ -359,8 +359,8 @@ export function CtaBand({
     <Band tone="lime">
       <div className="flex flex-wrap items-center justify-between gap-8">
         <div className="flex max-w-[680px] flex-col gap-3.5">
-          <h2 className="m-0 font-display text-[40px] font-bold leading-none tracking-[-0.045em] sm:text-[56px]">{title}</h2>
-          <p className="m-0 text-[19px] text-[#27272A]">{lede}</p>
+          <h2 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[48px]">{title}</h2>
+          <p className="m-0 text-[16px] text-[#27272A]">{lede}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {actions.map((a, i) => (
@@ -414,10 +414,10 @@ export function PageHero({
   extra?: React.ReactNode
 }) {
   return (
-    <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 py-14 sm:py-20">
+    <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 py-14 sm:py-16">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
         <span className="animate-in fade-in slide-in-from-bottom-3 text-sm font-semibold text-sj-violet-deep duration-500">{eyebrow}</span>
-        <h1 className="m-0 animate-in fade-in slide-in-from-bottom-3 font-display text-[44px] font-bold leading-none tracking-[-0.045em] duration-500 sm:text-[64px]">
+        <h1 className="m-0 animate-in fade-in slide-in-from-bottom-3 font-display text-[38px] font-bold leading-none tracking-[-0.045em] duration-500 sm:text-[56px]">
           {title}
         </h1>
         <p className="m-0 max-w-[540px] animate-in fade-in slide-in-from-bottom-3 text-xl leading-normal text-sj-ink-2 duration-700">

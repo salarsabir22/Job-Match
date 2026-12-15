@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand/Logo"
 import { openCookieSettings } from "@/components/site/CookieBanner"
 import { PARTNER_EMAIL, SITE } from "@/components/site/site-links"
 
-const fl = "text-[15px] text-sj-muted hover:text-sj-violet-deep"
+const fl = "text-sm text-sj-muted hover:text-sj-violet-deep"
 
 const COLUMNS = [
   {
@@ -74,7 +74,7 @@ function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Your email"
           aria-label="Email for updates"
-          className="h-[46px] min-w-0 flex-1 rounded-full border border-sj-line-2 bg-white px-[18px] text-[15px] outline-none focus-visible:ring-2 focus-visible:ring-sj-violet"
+          className="h-[46px] min-w-0 flex-1 rounded-full border border-sj-line-2 bg-white px-[18px] text-sm outline-none focus-visible:ring-2 focus-visible:ring-sj-violet"
         />
         <button
           type="submit"
@@ -98,7 +98,7 @@ export function SiteFooter() {
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex max-w-[320px] flex-col gap-3.5">
             <Logo size={29} />
-            <span className="text-[15px] leading-[1.55] text-sj-muted">The career network for early talent in Pakistan.</span>
+            <span className="text-sm leading-[1.55] text-sj-muted">The career network for early talent in Pakistan.</span>
             <NewsletterForm />
           </div>
           <div className="flex flex-wrap gap-12">

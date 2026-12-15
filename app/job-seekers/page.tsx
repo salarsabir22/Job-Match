@@ -104,7 +104,7 @@ export default function JobSeekersPage() {
           ].map(([t, d]) => (
             <div key={t} className="flex flex-col gap-2 rounded-[22px] border border-sj-line bg-white p-7">
               <span className="text-xl font-bold">{t}</span>
-              <span className="text-[15px] text-sj-muted">{d}</span>
+              <span className="text-sm text-sj-muted">{d}</span>
             </div>
           ))}
         </div>
