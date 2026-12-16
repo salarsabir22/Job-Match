@@ -22,10 +22,10 @@ export default function SmallBusinessPage() {
         lede="Every role, every teammate, one board."
         actions={
           <>
-            <PillLink href={SITE.employerSignup} size="lg">
+            <PillLink href={SITE.employerSignup}>
               Start free
             </PillLink>
-            <PillLink href={DEMO_EMAIL} variant="outline" size="lg">
+            <PillLink href={DEMO_EMAIL} variant="outline">
               Book a demo
             </PillLink>
           </>
@@ -36,8 +36,8 @@ export default function SmallBusinessPage() {
             topChip={
               <>
                 <span className="flex">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sj-lav text-[11px] font-bold text-sj-violet-deep">SM</span>
-                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sj-ink text-[11px] font-bold text-white">UT</span>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-paper-2 text-[11px] font-bold text-mk-field">SM</span>
+                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-field text-[11px] font-bold text-mk-on-field">UT</span>
                 </span>
                 2 teammates reviewing
               </>
@@ -53,7 +53,7 @@ export default function SmallBusinessPage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead eyebrow="Built for growing teams" title="One system for every hire." />
+        <SectionHead title="One system for every hire." />
         <IconGrid
           surface="line"
           min={300}
@@ -70,7 +70,6 @@ export default function SmallBusinessPage() {
 
       <Split
         reverse
-        eyebrow="Decide together"
         title="One board. No spreadsheets."
         lede="Everyone sees the same thing."
         items={["Ratings and notes", "Mention a teammate", "Full history"]}
@@ -82,7 +81,7 @@ export default function SmallBusinessPage() {
       />
 
       <Band tone="lav">
-        <SectionHead eyebrow="Plans" title="Simple plans." />
+        <SectionHead title="Simple plans." />
         <Plans
           plans={[
             {

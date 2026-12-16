@@ -22,10 +22,10 @@ export default function EnterprisePage() {
         lede="Graduate programmes, internships and campus hiring. One platform."
         actions={
           <>
-            <PillLink href={SALES_EMAIL} size="lg">
+            <PillLink href={SALES_EMAIL}>
               Talk to sales
             </PillLink>
-            <PillLink href={DEMO_EMAIL} variant="outline" size="lg">
+            <PillLink href={DEMO_EMAIL} variant="outline">
               Book a demo
             </PillLink>
           </>
@@ -35,7 +35,7 @@ export default function EnterprisePage() {
             preview={<PipelinePreview />}
             topChip={
               <>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sj-ink text-[11px] font-bold text-white">SU</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-field text-[11px] font-bold text-mk-on-field">SU</span>
                 Approved by Seaview University
               </>
             }
@@ -50,7 +50,7 @@ export default function EnterprisePage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead eyebrow="Enterprise" title="Enterprise control. Startup speed." />
+        <SectionHead title="Enterprise control. Startup speed." />
         <IconGrid
           surface="line"
           min={300}
@@ -66,7 +66,6 @@ export default function EnterprisePage() {
       </Section>
 
       <Split
-        eyebrow="Programmes"
         title="Run your graduate programme end to end."
         lede="Every school. One pipeline."
         items={["Move cohorts together", "Assessment stages", "Offer tracking"]}
@@ -78,7 +77,6 @@ export default function EnterprisePage() {
       />
       <Split
         reverse
-        eyebrow="Reach"
         title="Be seen on campus."
         lede="Schools approve and share your jobs."
         items={["Approved badge", "Event sign-ups to pipeline", "Beyond the big cities"]}
@@ -90,7 +88,7 @@ export default function EnterprisePage() {
       />
 
       <Band tone="lav">
-        <SectionHead eyebrow="Security" title="Ready for your IT review." />
+        <SectionHead title="Ready for your IT review." />
         <IconGrid
           items={[
             { icon: Lock, title: "Encrypted", text: "At rest and in transit." },
