@@ -5,7 +5,7 @@ import { Band, CtaBand, Dot, Faq, HeroVisual, IconGrid, PageHero, PillLink, Prev
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { CandidatesPreview, PipelinePreview, PostJobPreview } from "@/components/site/previews"
 import { EmployerSubnav } from "@/components/site/SiteHeader"
-import { SITE } from "@/components/site/site-links"
+import { SALES_EMAIL, SITE } from "@/components/site/site-links"
 
 export const metadata: Metadata = {
   title: "For employers — SwypeJobs",
@@ -32,7 +32,7 @@ export default function EmployersPage() {
             <PillLink href={SITE.employerSignup}>
               Post a job free
             </PillLink>
-            <PillLink href={SITE.enterprise} variant="outline">
+            <PillLink href={SALES_EMAIL} variant="outline">
               Talk to sales
             </PillLink>
           </>
@@ -138,7 +138,7 @@ export default function EmployersPage() {
         lede="Post free. Hire this month."
         actions={[
           { href: SITE.employerSignup, label: "Post a job free" },
-          { href: SITE.enterprise, label: "Talk to sales" },
+          { href: SALES_EMAIL, label: "Talk to sales" },
         ]}
       />
     </MarketingShell>

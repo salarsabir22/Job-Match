@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand/Logo"
 import { openCookieSettings } from "@/components/site/CookieBanner"
 import { PARTNER_EMAIL, SITE } from "@/components/site/site-links"
 
-const fl = "inline-flex min-h-8 items-center text-[15px] text-mk-on-brand-2 hover:text-mk-on-brand hover:underline"
+const fl = "inline-flex min-h-11 items-center sm:min-h-8 text-[15px] text-mk-on-brand-2 hover:text-mk-on-brand hover:underline"
 
 const COLUMNS = [
   {
@@ -96,7 +96,7 @@ export function SiteFooter() {
     <footer className="mk-dark border-t border-mk-line-brand bg-mk-brand text-mk-on-brand">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-5 pb-10 pt-16 sm:px-8">
         <div className="flex flex-wrap justify-between gap-12">
-          <div className="flex max-w-[320px] flex-col gap-3.5">
+          <div className="flex w-full min-w-0 max-w-[320px] flex-col gap-3.5">
             <Logo size={29} tone="light" />
             <span className="text-[15px] leading-[1.55] text-mk-on-brand-2">The career network for early talent in Pakistan.</span>
             <NewsletterForm />

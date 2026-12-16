@@ -137,8 +137,8 @@ export default function OurStoryPage() {
                 <span className="text-base font-semibold text-mk-ink-2">{f.role}</span>
                 <span className="max-w-[52ch] text-base leading-relaxed text-mk-muted">{f.bio}</span>
                 <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
-                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-8 items-center gap-1.5 text-mk-ink underline decoration-mk-line decoration-2 underline-offset-4 hover:decoration-mk-ink">
-                    <Linkedin className="h-4 w-4" /> LinkedIn
+                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-mk-ink underline decoration-mk-line decoration-2 underline-offset-4 hover:decoration-mk-ink">
+                    <Linkedin className="h-4 w-4" aria-hidden /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   <a href={`mailto:${f.email}`} className="inline-flex min-h-8 items-center text-mk-ink-2 underline decoration-mk-line decoration-2 underline-offset-4 hover:decoration-mk-ink">
                     {f.email}

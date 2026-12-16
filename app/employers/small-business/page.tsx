@@ -4,7 +4,7 @@ import { Band, CtaBand, Dot, Faq, HeroVisual, IconGrid, PageHero, PillLink, Plan
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { PipelinePreview } from "@/components/site/previews"
 import { EmployerSubnav } from "@/components/site/SiteHeader"
-import { DEMO_EMAIL, SITE } from "@/components/site/site-links"
+import { DEMO_EMAIL, SALES_EMAIL, SITE } from "@/components/site/site-links"
 
 export const metadata: Metadata = {
   title: "For small and mid-size businesses — SwypeJobs",
@@ -104,7 +104,7 @@ export default function SmallBusinessPage() {
               price: "Custom",
               note: "500+ people",
               items: ["Unlimited", "SSO and reports", "Dedicated support"],
-              cta: { href: SITE.enterprise, label: "Talk to sales" },
+              cta: { href: SALES_EMAIL, label: "Talk to sales" },
             },
           ]}
         />
