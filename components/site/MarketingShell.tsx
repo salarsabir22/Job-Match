@@ -9,7 +9,7 @@ export function MarketingShell({ active = "", children }: { active?: SiteSection
     <div className={`mk ${archivo.variable} min-h-screen`}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-mk-marigold focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mk-ink"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-mk-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-mk-ink"
       >
         Skip to content
       </a>

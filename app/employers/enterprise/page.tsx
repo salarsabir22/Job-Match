@@ -35,7 +35,7 @@ export default function EnterprisePage() {
             preview={<PipelinePreview />}
             topChip={
               <>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-field text-[11px] font-bold text-mk-on-field">SU</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-brand text-[11px] font-bold text-mk-on-brand">SU</span>
                 Approved by Seaview University
               </>
             }

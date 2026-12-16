@@ -36,8 +36,8 @@ export default function SmallBusinessPage() {
             topChip={
               <>
                 <span className="flex">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-paper-2 text-[11px] font-bold text-mk-field">SM</span>
-                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-field text-[11px] font-bold text-mk-on-field">UT</span>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-paper-2 text-[11px] font-bold text-mk-brand">SM</span>
+                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-brand text-[11px] font-bold text-mk-on-brand">UT</span>
                 </span>
                 2 teammates reviewing
               </>

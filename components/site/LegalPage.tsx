@@ -63,11 +63,11 @@ export function LegalPage({
             <span className="text-lg font-bold">Questions?</span>
             <span className="text-base text-mk-ink-2">
               {contact.label}{" "}
-              <a href={`mailto:${contact.email}`} className="font-semibold text-mk-ink underline decoration-mk-marigold-2 decoration-2 underline-offset-4">
+              <a href={`mailto:${contact.email}`} className="font-semibold text-mk-ink underline decoration-mk-accent-2 decoration-2 underline-offset-4">
                 {contact.email}
               </a>
               . Support:{" "}
-              <a href="mailto:hello@swypejobs.app" className="font-semibold text-mk-ink underline decoration-mk-marigold-2 decoration-2 underline-offset-4">
+              <a href="mailto:hello@swypejobs.app" className="font-semibold text-mk-ink underline decoration-mk-accent-2 decoration-2 underline-offset-4">
                 hello@swypejobs.app
               </a>
               .

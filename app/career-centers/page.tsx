@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 function PartnerButton({ onField }: { onField?: boolean }) {
   return (
     <BriefingRequest>
-      <button type="button" className={pillCls(onField ? "marigold" : "dark")}>
+      <button type="button" className={pillCls(onField ? "accent" : "dark")}>
         Partner with us
       </button>
     </BriefingRequest>
@@ -72,10 +72,10 @@ export default function CareerCentersPage() {
               <Dot />
               Job approved
             </FloatChip>
-            <PreviewPanel tint="glass" className="bg-mk-field px-4 py-10 sm:px-10 sm:py-14">
+            <PreviewPanel tint="glass" className="bg-mk-brand px-4 py-10 sm:px-10 sm:py-14">
               <CdcTodayPreview />
             </PreviewPanel>
-            <FloatChip className="-bottom-4 right-3 sm:-right-5" icon={<ShieldCheck className="h-5 w-5 text-mk-field" aria-hidden />}>
+            <FloatChip className="-bottom-4 right-3 sm:-right-5" icon={<ShieldCheck className="h-5 w-5 text-mk-brand" aria-hidden />}>
               Data owned by your school
             </FloatChip>
           </div>
@@ -185,7 +185,7 @@ export default function CareerCentersPage() {
               {VISIBILITY.map(([info, seen]) => (
                 <tr key={info} className="border-t border-mk-line">
                   <td className="py-4 pr-6 text-base font-semibold">{info}</td>
-                  <td className={`py-4 text-base ${seen === "Never" ? "font-bold text-mk-field" : "text-mk-ink-2"}`}>{seen}</td>
+                  <td className={`py-4 text-base ${seen === "Never" ? "font-bold text-mk-brand" : "text-mk-ink-2"}`}>{seen}</td>
                 </tr>
               ))}
             </tbody>

@@ -31,15 +31,15 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
   }, [open])
 
   const tone = (key: SiteSection) =>
-    active === key ? "text-mk-ink underline decoration-mk-marigold decoration-[3px] underline-offset-[10px]" : "text-mk-muted"
+    active === key ? "text-mk-ink underline decoration-mk-accent decoration-[3px] underline-offset-[10px]" : "text-mk-muted"
 
   return (
     <header className="mk-on-light relative z-30 border-b border-mk-line bg-mk-paper text-mk-ink">
       <Link
         href={SITE.community}
-        className="mk-dark block bg-mk-field px-4 py-2.5 text-center text-sm font-medium text-mk-on-field hover:text-mk-on-field hover:underline"
+        className="mk-dark block bg-mk-brand px-4 py-2.5 text-center text-sm font-medium text-mk-on-brand hover:text-mk-on-brand hover:underline"
       >
-        <b className="mr-2 rounded-full bg-mk-marigold px-2 py-0.5 text-xs text-mk-ink">New</b>
+        <b className="mr-2 rounded-full bg-mk-accent px-2 py-0.5 text-xs text-mk-ink">New</b>
         Community is live: ask recruiters anything, every Thursday
       </Link>
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center gap-7 px-5 sm:px-8">
@@ -89,7 +89,7 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
           </Link>
           <Link
             href={SITE.signup}
-            className="inline-flex h-11 items-center rounded-full bg-mk-field px-[22px] text-[15px] font-semibold text-mk-on-field hover:bg-mk-field-2 hover:text-mk-on-field"
+            className="inline-flex h-11 items-center rounded-full bg-mk-brand px-[22px] text-[15px] font-semibold text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand"
           >
             Sign up
           </Link>

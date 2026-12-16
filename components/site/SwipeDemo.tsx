@@ -137,7 +137,7 @@ export function SwipeDemo() {
             >
               <span
                 data-st="y"
-                className="mk-wide absolute right-5 top-5 rotate-[10deg] rounded-md border-[3px] border-mk-field px-2 py-0.5 text-sm font-extrabold text-mk-field opacity-0"
+                className="mk-wide absolute right-5 top-5 rotate-[10deg] rounded-md border-[3px] border-mk-brand px-2 py-0.5 text-sm font-extrabold text-mk-brand opacity-0"
               >
                 Interested
               </span>
@@ -170,7 +170,7 @@ export function SwipeDemo() {
           {match ? (
             <span
               key={match.id}
-              className="mk-match flex items-center gap-2.5 rounded-[14px] bg-mk-marigold px-4 py-2.5 text-mk-ink shadow-[0_16px_30px_-14px_rgba(0,0,0,.6)]"
+              className="mk-match flex items-center gap-2.5 rounded-[14px] bg-mk-accent px-4 py-2.5 text-mk-ink shadow-[0_16px_30px_-14px_rgba(0,0,0,.6)]"
               style={{ transform: "translate(-50%, 0) rotate(-2deg)" }}
             >
               <Check className="h-5 w-5" strokeWidth={3} aria-hidden />
@@ -187,24 +187,24 @@ export function SwipeDemo() {
         <button
           type="button"
           onClick={() => fling(-1)}
-          className="inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-mk-on-field/50 text-mk-on-field transition-colors hover:border-mk-coral hover:bg-mk-coral"
+          className="inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-mk-on-brand/50 text-mk-on-brand transition-colors hover:border-mk-coral hover:bg-mk-coral"
         >
           <X className="h-6 w-6" strokeWidth={3} aria-hidden />
           <span className="sr-only">Pass</span>
         </button>
-        <span className="min-w-[72px] text-center text-sm font-semibold text-mk-on-field-2">
+        <span className="min-w-[72px] text-center text-sm font-semibold text-mk-on-brand-2">
           {sent} sent
         </span>
         <button
           type="button"
           onClick={() => fling(1)}
-          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mk-marigold text-mk-ink transition-colors hover:bg-mk-marigold-2"
+          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mk-accent text-mk-ink transition-colors hover:bg-mk-accent-2"
         >
           <Check className="h-7 w-7" strokeWidth={3} aria-hidden />
           <span className="sr-only">Show interest</span>
         </button>
       </div>
-      <p className="m-0 text-center text-[15px] text-mk-on-field-2">Try it: drag the top card, or use the buttons.</p>
+      <p className="m-0 text-center text-[15px] text-mk-on-brand-2">Try it: drag the top card, or use the buttons.</p>
     </div>
   )
 }

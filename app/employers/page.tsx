@@ -42,7 +42,7 @@ export default function EmployersPage() {
             preview={<CandidatesPreview />}
             topChip={
               <>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-paper-2 text-[11px] font-bold text-mk-field">HA</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-paper-2 text-[11px] font-bold text-mk-brand">HA</span>
                 <span className="flex flex-col">
                   <span>New applicant</span>
                   <span className="text-xs font-normal text-mk-muted">Hamza Ali · Graduate, 2022</span>
@@ -67,9 +67,9 @@ export default function EmployersPage() {
                 href={href}
                 className="group grid items-center gap-x-8 gap-y-2 py-7 text-mk-ink hover:text-mk-ink md:grid-cols-[56px_1fr_220px_auto]"
               >
-                <Icon className="h-8 w-8 text-mk-field" strokeWidth={1.8} aria-hidden />
+                <Icon className="h-8 w-8 text-mk-brand" strokeWidth={1.8} aria-hidden />
                 <span className="flex flex-col gap-1">
-                  <span className="mk-wide text-[26px] font-extrabold leading-tight group-hover:underline group-hover:decoration-mk-marigold group-hover:decoration-[3px] group-hover:underline-offset-4">
+                  <span className="mk-wide text-[26px] font-extrabold leading-tight group-hover:underline group-hover:decoration-mk-accent group-hover:decoration-[3px] group-hover:underline-offset-4">
                     {title}
                   </span>
                   <span className="text-lg text-mk-muted">{text}</span>

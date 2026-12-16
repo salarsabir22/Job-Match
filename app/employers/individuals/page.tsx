@@ -30,7 +30,7 @@ export default function IndividualsPage() {
             preview={<PostJobPreview />}
             topChip={
               <>
-                <span className="h-2.5 w-2.5 rounded-full bg-mk-field" />
+                <span className="h-2.5 w-2.5 rounded-full bg-mk-brand" />
                 Your job is live
               </>
             }

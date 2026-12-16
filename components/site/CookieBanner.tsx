@@ -21,7 +21,7 @@ function Toggle({ on, onClick, label }: { on: boolean; onClick: () => void; labe
       aria-checked={on}
       aria-label={label}
       onClick={onClick}
-      className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${on ? "bg-mk-field" : "bg-mk-line"}`}
+      className={`relative h-6 w-10 shrink-0 rounded-full transition-colors ${on ? "bg-mk-brand" : "bg-mk-line"}`}
     >
       <span
         className="absolute top-[3px] h-[18px] w-[18px] rounded-full bg-white shadow transition-[left]"
@@ -98,7 +98,7 @@ export function CookieBanner() {
               <span className="text-sm font-semibold">Essential</span>
               <span className="text-sm text-mk-muted">Keeps the site working.</span>
             </span>
-            <span className="text-[13px] font-semibold text-mk-field">Always on</span>
+            <span className="text-[13px] font-semibold text-mk-brand">Always on</span>
           </div>
           <div className="flex items-center gap-3 border-b border-mk-line py-3">
             <span className="flex flex-1 flex-col gap-0.5">
@@ -121,7 +121,7 @@ export function CookieBanner() {
           <button
             type="button"
             onClick={() => save(analytics, marketing)}
-            className="h-11 flex-1 rounded-full bg-mk-field font-semibold text-mk-on-field hover:bg-mk-field-2"
+            className="h-11 flex-1 rounded-full bg-mk-brand font-semibold text-mk-on-brand hover:bg-mk-brand-2"
           >
             Save choices
           </button>
@@ -137,7 +137,7 @@ export function CookieBanner() {
             <button
               type="button"
               onClick={() => save(true, true)}
-              className="h-11 flex-1 rounded-full bg-mk-field font-semibold text-mk-on-field hover:bg-mk-field-2"
+              className="h-11 flex-1 rounded-full bg-mk-brand font-semibold text-mk-on-brand hover:bg-mk-brand-2"
             >
               Accept all
             </button>

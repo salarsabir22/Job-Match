@@ -48,16 +48,16 @@ const PLATFORM = [
 export function HomeLanding() {
   return (
     <MarketingShell active="home">
-      {/* Hero: the deck on field green is the page's one bold moment. */}
-      <section className="mk-dark bg-mk-field text-mk-on-field" style={toneVars(true)}>
+      {/* Hero: the deck on the violet band is the page's one bold moment. */}
+      <section className="mk-dark bg-mk-brand text-mk-on-brand" style={toneVars(true)}>
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-12 gap-y-16 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-7">
             <h1 className={`${h1Cls} sm:text-[68px]`}>Your first job. No connections needed.</h1>
-            <p className="m-0 max-w-[44ch] text-xl leading-normal text-mk-on-field-2">
+            <p className="m-0 max-w-[44ch] text-xl leading-normal text-mk-on-brand-2">
               Pakistan&apos;s career network for students and graduates. Swipe to apply to real employers, and chat when they swipe back.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              <PillLink href={SITE.signup} variant="marigold">
+              <PillLink href={SITE.signup} variant="accent">
                 Sign up free
               </PillLink>
               <PillLink href={SITE.employers} variant="outline-light">
@@ -93,7 +93,7 @@ export function HomeLanding() {
             <ol className="m-0 flex list-none flex-col p-0">
               {HERE.map((t, i) => (
                 <li key={t} className="flex gap-5 border-t-2 border-mk-ink py-5 text-lg">
-                  <span aria-hidden className="mk-wide w-6 shrink-0 font-extrabold text-mk-field">
+                  <span aria-hidden className="mk-wide w-6 shrink-0 font-extrabold text-mk-brand">
                     {i + 1}
                   </span>
                   {t}

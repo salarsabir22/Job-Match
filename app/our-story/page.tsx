@@ -74,7 +74,7 @@ export default function OurStoryPage() {
 
       <section className="mx-auto max-w-[820px] px-6 pb-[72px] pt-14">
         <blockquote className="m-0 flex flex-col gap-[22px]">
-          <Quote className="h-10 w-10 text-mk-marigold-2" aria-hidden />
+          <Quote className="h-10 w-10 text-mk-accent-2" aria-hidden />
           <p className="mk-wide m-0 text-[22px] font-bold leading-[1.3] sm:text-[28px]">
             “When I was looking for my first job, I sent my CV to every email I could find. Most never wrote back. The people who got
             in usually knew someone. That isn’t fair.”
@@ -102,12 +102,12 @@ export default function OurStoryPage() {
 
       <Band tone="violet">
         <div className="flex max-w-[960px] flex-col gap-6">
-          <span className="text-[15px] font-semibold text-mk-marigold">Our mission</span>
+          <span className="text-[15px] font-semibold text-mk-accent">Our mission</span>
           <p className="mk-wide m-0 text-[26px] font-extrabold leading-[1.12] sm:text-[40px]">
             Give every early-career person in Pakistan a fair shot. Real jobs, clear details and an answer every time.{" "}
             Nobody left on read.
           </p>
-          <span className="text-base text-mk-on-field-2">Shozab Jawwad and Salar Sabir, co-founders, Karachi</span>
+          <span className="text-base text-mk-on-brand-2">Shozab Jawwad and Salar Sabir, co-founders, Karachi</span>
         </div>
       </Band>
 
@@ -179,7 +179,7 @@ export default function OurStoryPage() {
             <li key={year} className="flex flex-col gap-3 border-t-2 border-mk-ink pt-5">
               <span className="flex items-center gap-2">
                 <span className="text-base font-bold">{year}</span>
-                {tag ? <span className="rounded-full bg-mk-marigold px-2.5 py-0.5 text-sm font-bold">{tag}</span> : null}
+                {tag ? <span className="rounded-full bg-mk-accent px-2.5 py-0.5 text-sm font-bold">{tag}</span> : null}
               </span>
               <span className="mk-wide text-[52px] font-extrabold leading-none">{big}</span>
               <span className="text-base text-mk-muted">{text}</span>

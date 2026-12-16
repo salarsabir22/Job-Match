@@ -95,22 +95,22 @@
   --sj-red-bg: #FEECEB;
   --sj-dot: #2B63F0;
 
-  /* Marketing site v2 (field green + marigold). Used only under .mk */
-  --mk-field: #0C3B2E;
-  --mk-field-2: #134A3A;
-  --mk-paper: #F3F5F1;
-  --mk-paper-2: #E7ECE5;
+  /* Marketing site v2: SwypeJobs violet + lime. Used only under .mk */
+  --mk-brand: #5531EC;
+  --mk-brand-2: #4B2BD9;
+  --mk-paper: #FFFFFF;
+  --mk-paper-2: #F0ECFF;
   --mk-card: #FFFFFF;
-  --mk-ink: #0D1F18;
-  --mk-ink-2: #34463E;
-  --mk-muted: #55665E;
-  --mk-line: #D5DDD5;
-  --mk-line-field: rgba(243, 245, 241, 0.18);
-  --mk-on-field: #F3F5F1;
-  --mk-on-field-2: #B9CBC2;
-  --mk-marigold: #F2B33D;
-  --mk-marigold-2: #E5A01F;
-  --mk-coral: #C7432B;
+  --mk-ink: #0E0E10;
+  --mk-ink-2: #3F3F46;
+  --mk-muted: #52525B;
+  --mk-line: #DCD3FF;
+  --mk-line-brand: rgba(255, 255, 255, 0.22);
+  --mk-on-brand: #FFFFFF;
+  --mk-on-brand-2: #E4DDFF;
+  --mk-accent: #D9F95D;
+  --mk-accent-2: #C8EC3C;
+  --mk-coral: #C2412A;
 }
 
 /* Logged-in product: Handshake/LinkedIn navy on dark (marketing stays on :root) */
@@ -182,8 +182,8 @@
   --color-sj-red: var(--sj-red);
   --color-sj-red-bg: var(--sj-red-bg);
   --color-sj-dot: var(--sj-dot);
-  --color-mk-field: var(--mk-field);
-  --color-mk-field-2: var(--mk-field-2);
+  --color-mk-brand: var(--mk-brand);
+  --color-mk-brand-2: var(--mk-brand-2);
   --color-mk-paper: var(--mk-paper);
   --color-mk-paper-2: var(--mk-paper-2);
   --color-mk-card: var(--mk-card);
@@ -191,11 +191,11 @@
   --color-mk-ink-2: var(--mk-ink-2);
   --color-mk-muted: var(--mk-muted);
   --color-mk-line: var(--mk-line);
-  --color-mk-line-field: var(--mk-line-field);
-  --color-mk-on-field: var(--mk-on-field);
-  --color-mk-on-field-2: var(--mk-on-field-2);
-  --color-mk-marigold: var(--mk-marigold);
-  --color-mk-marigold-2: var(--mk-marigold-2);
+  --color-mk-line-brand: var(--mk-line-brand);
+  --color-mk-on-brand: var(--mk-on-brand);
+  --color-mk-on-brand-2: var(--mk-on-brand-2);
+  --color-mk-accent: var(--mk-accent);
+  --color-mk-accent-2: var(--mk-accent-2);
   --color-mk-coral: var(--mk-coral);
   --font-mk: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -834,7 +834,7 @@ body {
   .sj-nudge, .sj-demo .sj-card { animation: none; }
 }
 
-/* ─── Marketing site v2: field green + marigold (Dec 2026) ───────── */
+/* ─── Marketing site v2: violet + lime, Archivo (Dec 2026) ───────── */
 .mk {
   font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   background: var(--mk-paper);
@@ -842,7 +842,7 @@ body {
   font-size: 17px;
   --tone-muted: var(--mk-muted);
   --tone-line: var(--mk-line);
-  --tone-accent: var(--mk-field);
+  --tone-accent: var(--mk-brand);
 }
 /* Headlines: Archivo at its expanded width. */
 .mk-wide {
@@ -853,14 +853,14 @@ body {
 }
 .mk p { text-wrap: pretty; }
 .mk :focus-visible {
-  outline: 3px solid var(--mk-marigold);
+  outline: 3px solid var(--mk-accent);
   outline-offset: 3px;
 }
 .mk .mk-on-light :focus-visible,
 .mk .mk-on-light:focus-visible {
-  outline-color: var(--mk-field);
+  outline-color: var(--mk-brand);
 }
-.mk ::selection { background: var(--mk-marigold); color: var(--mk-ink); }
+.mk ::selection { background: var(--mk-accent); color: var(--mk-ink); }
 
 /* The one orchestrated moment: the match stamp when a card is sent. */
 .mk-match { animation: mk-match 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }

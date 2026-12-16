@@ -6,7 +6,7 @@ import { Logo } from "@/components/brand/Logo"
 import { openCookieSettings } from "@/components/site/CookieBanner"
 import { PARTNER_EMAIL, SITE } from "@/components/site/site-links"
 
-const fl = "inline-flex min-h-8 items-center text-[15px] text-mk-on-field-2 hover:text-mk-on-field hover:underline"
+const fl = "inline-flex min-h-8 items-center text-[15px] text-mk-on-brand-2 hover:text-mk-on-brand hover:underline"
 
 const COLUMNS = [
   {
@@ -79,12 +79,12 @@ function NewsletterForm() {
         <button
           type="submit"
           disabled={busy}
-          className="h-12 rounded-full bg-mk-marigold px-5 font-semibold text-mk-ink hover:bg-mk-marigold-2 disabled:opacity-60"
+          className="h-12 rounded-full bg-mk-accent px-5 font-semibold text-mk-ink hover:bg-mk-accent-2 disabled:opacity-60"
         >
           {busy ? "Subscribing" : "Subscribe"}
         </button>
       </form>
-      <span role="status" className={`text-sm ${state?.tone === "err" ? "font-semibold text-[#FFB4A6]" : state ? "font-semibold text-mk-marigold" : "text-mk-on-field-2"}`}>
+      <span role="status" className={`text-sm ${state?.tone === "err" ? "font-semibold text-[#FFB4A6]" : state ? "font-semibold text-mk-accent" : "text-mk-on-brand-2"}`}>
         {state?.text ?? "Career tips and new jobs, once a month."}
       </span>
     </>
@@ -93,12 +93,12 @@ function NewsletterForm() {
 
 export function SiteFooter() {
   return (
-    <footer className="mk-dark border-t border-mk-line-field bg-mk-field text-mk-on-field">
+    <footer className="mk-dark border-t border-mk-line-brand bg-mk-brand text-mk-on-brand">
       <div className="mx-auto flex max-w-[1240px] flex-col gap-12 px-5 pb-10 pt-16 sm:px-8">
         <div className="flex flex-wrap justify-between gap-12">
           <div className="flex max-w-[320px] flex-col gap-3.5">
             <Logo size={29} tone="light" />
-            <span className="text-[15px] leading-[1.55] text-mk-on-field-2">The career network for early talent in Pakistan.</span>
+            <span className="text-[15px] leading-[1.55] text-mk-on-brand-2">The career network for early talent in Pakistan.</span>
             <NewsletterForm />
           </div>
           <div className="flex flex-wrap gap-12">
@@ -129,7 +129,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap justify-between gap-3 border-t border-mk-line-field pt-6 text-sm text-mk-on-field-2">
+        <div className="flex flex-wrap justify-between gap-3 border-t border-mk-line-brand pt-6 text-sm text-mk-on-brand-2">
           <span>© {new Date().getFullYear()} SwypeJobs. Made in Karachi.</span>
           <a className={fl} href="mailto:hello@swypejobs.app">
             hello@swypejobs.app

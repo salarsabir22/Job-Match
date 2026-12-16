@@ -3,7 +3,7 @@ import { Check, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /*
- * Marketing building blocks (Dec 2026 redesign v2: field green + marigold).
+ * Marketing building blocks (Dec 2026 redesign v2: SwypeJobs violet + lime).
  * Sections are full-bleed and square. Cards are reserved for real objects
  * (job cards, plans, product screens); lists of features sit on rules instead.
  * Inside a `dark` band, `--tone-*` variables flip muted text and rules.
@@ -17,13 +17,13 @@ const DARK: BandTone[] = ["violet", "lime"]
 
 const BAND_BG: Record<BandTone, string> = {
   hero: "",
-  violet: "bg-mk-field text-mk-on-field",
-  lime: "bg-mk-field text-mk-on-field",
+  violet: "bg-mk-brand text-mk-on-brand",
+  lime: "bg-mk-brand text-mk-on-brand",
   lav: "bg-mk-paper-2",
   sand: "bg-mk-paper-2",
 }
 
-/** Full-bleed section. `violet`/`lime` are the field-green bands; `lav`/`sand` the quiet grey-green. */
+/** Full-bleed section. `violet`/`lime` are the deep-violet bands; `lav`/`sand` the quiet lavender. */
 export function Band({
   tone,
   children,
@@ -48,8 +48,8 @@ export function Band({
 
 export function toneVars(dark: boolean): React.CSSProperties {
   return dark
-    ? ({ "--tone-muted": "var(--mk-on-field-2)", "--tone-line": "var(--mk-line-field)", "--tone-accent": "var(--mk-marigold)" } as React.CSSProperties)
-    : ({ "--tone-muted": "var(--mk-muted)", "--tone-line": "var(--mk-line)", "--tone-accent": "var(--mk-field)" } as React.CSSProperties)
+    ? ({ "--tone-muted": "var(--mk-on-brand-2)", "--tone-line": "var(--mk-line-brand)", "--tone-accent": "var(--mk-accent)" } as React.CSSProperties)
+    : ({ "--tone-muted": "var(--mk-muted)", "--tone-line": "var(--mk-line)", "--tone-accent": "var(--mk-brand)" } as React.CSSProperties)
 }
 
 /** Plain section on the page colour. */
@@ -103,16 +103,16 @@ export function SectionHead({
 
 /* ─── Buttons ────────────────────────────────────────────────────── */
 
-type PillVariant = "dark" | "outline" | "white" | "outline-dark" | "violet" | "marigold" | "outline-light"
+type PillVariant = "dark" | "outline" | "white" | "outline-dark" | "violet" | "accent" | "outline-light"
 
 const PILL: Record<PillVariant, string> = {
-  dark: "bg-mk-field text-mk-on-field hover:bg-mk-field-2 hover:text-mk-on-field",
-  violet: "bg-mk-field text-mk-on-field hover:bg-mk-field-2 hover:text-mk-on-field",
+  dark: "bg-mk-brand text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand",
+  violet: "bg-mk-brand text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand",
   outline: "border-2 border-mk-ink/80 text-mk-ink hover:border-mk-ink hover:bg-mk-ink hover:text-mk-paper",
   "outline-dark": "border-2 border-mk-ink/80 text-mk-ink hover:border-mk-ink hover:bg-mk-ink hover:text-mk-paper",
-  white: "bg-mk-marigold text-mk-ink hover:bg-mk-marigold-2 hover:text-mk-ink",
-  marigold: "bg-mk-marigold text-mk-ink hover:bg-mk-marigold-2 hover:text-mk-ink",
-  "outline-light": "border-2 border-mk-on-field/60 text-mk-on-field hover:border-mk-on-field hover:bg-mk-on-field hover:text-mk-field",
+  white: "bg-mk-accent text-mk-ink hover:bg-mk-accent-2 hover:text-mk-ink",
+  accent: "bg-mk-accent text-mk-ink hover:bg-mk-accent-2 hover:text-mk-ink",
+  "outline-light": "border-2 border-mk-on-brand/60 text-mk-on-brand hover:border-mk-on-brand hover:bg-mk-on-brand hover:text-mk-brand",
 }
 
 export const pillBase = "inline-flex min-h-12 items-center justify-center rounded-full px-7 text-base font-semibold transition-colors"
@@ -165,7 +165,7 @@ export function Checklist({ items }: { items: string[]; tone?: string }) {
 
 export type PreviewTint = "peach" | "lav" | "mint" | "sky" | "lime" | "glass"
 
-/** Flat panel holding a product screen. `glass` sits on field green. */
+/** Flat panel holding a product screen. `glass` sits on the violet band. */
 export function PreviewPanel({
   tint = "lav",
   children,
@@ -180,7 +180,7 @@ export function PreviewPanel({
       aria-hidden
       className={cn(
         "flex items-center justify-center overflow-hidden rounded-[20px] p-5 sm:p-10",
-        tint === "glass" ? "bg-mk-field-2" : "bg-mk-paper-2",
+        tint === "glass" ? "bg-mk-brand-2" : "bg-mk-paper-2",
         className
       )}
     >
@@ -287,7 +287,7 @@ export function Plans({ plans }: { plans: Plan[] }) {
           key={p.name}
           className={cn(
             "flex flex-col gap-3 rounded-[20px] p-8",
-            p.featured ? "bg-mk-field text-mk-on-field" : "border-2 border-mk-line bg-mk-card"
+            p.featured ? "bg-mk-brand text-mk-on-brand" : "border-2 border-mk-line bg-mk-card"
           )}
           style={toneVars(!!p.featured)}
         >
@@ -303,7 +303,7 @@ export function Plans({ plans }: { plans: Plan[] }) {
             ))}
           </ul>
           <div className="mt-auto pt-2">
-            <PillLink href={p.cta.href} variant={p.featured ? "marigold" : "dark"} className="w-full">
+            <PillLink href={p.cta.href} variant={p.featured ? "accent" : "dark"} className="w-full">
               {p.cta.label}
             </PillLink>
           </div>
@@ -336,7 +336,7 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   )
 }
 
-/** Closing call to action on field green. */
+/** Closing call to action on the violet band. */
 export function CtaBand({
   title,
   lede,
@@ -353,11 +353,11 @@ export function CtaBand({
       <div className="flex flex-wrap items-end justify-between gap-8">
         <div className="flex max-w-[720px] flex-col gap-4">
           <h2 className="mk-wide m-0 text-[34px] font-extrabold leading-[0.98] sm:text-[52px]">{title}</h2>
-          <p className="m-0 text-lg text-mk-on-field-2">{lede}</p>
+          <p className="m-0 text-lg text-mk-on-brand-2">{lede}</p>
         </div>
         <div className="flex flex-wrap gap-3">
           {actions?.map((a, i) => (
-            <PillLink key={a.label} href={a.href} variant={i === 0 ? "marigold" : "outline-light"}>
+            <PillLink key={a.label} href={a.href} variant={i === 0 ? "accent" : "outline-light"}>
               {a.label}
             </PillLink>
           ))}
@@ -423,7 +423,7 @@ export function PageHero({
   )
 }
 
-/** Hero screen on a field-green panel, with up to two notes. */
+/** Hero screen on a violet panel, with up to two notes. */
 export function HeroVisual({
   preview,
   topChip,
@@ -436,7 +436,7 @@ export function HeroVisual({
   return (
     <div className="relative">
       {topChip ? <FloatChip className="-top-4 left-3 sm:-left-5">{topChip}</FloatChip> : null}
-      <PreviewPanel tint="glass" className="bg-mk-field px-4 py-10 sm:px-10 sm:py-14">
+      <PreviewPanel tint="glass" className="bg-mk-brand px-4 py-10 sm:px-10 sm:py-14">
         {preview}
       </PreviewPanel>
       {bottomChip ? <FloatChip className="-bottom-4 right-3 sm:-right-5">{bottomChip}</FloatChip> : null}
@@ -446,7 +446,7 @@ export function HeroVisual({
 
 export function Dot({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mk-marigold text-mk-ink", className)}>
+    <span className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mk-accent text-mk-ink", className)}>
       <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
     </span>
   )
