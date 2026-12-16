@@ -69,7 +69,7 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
         <span className="font-semibold underline decoration-mk-accent decoration-2 underline-offset-4">Sign up to join</span>
       </Link>
       <header className="mk-on-light sticky top-0 z-30 border-b border-mk-line bg-mk-paper/95 text-mk-ink backdrop-blur-sm">
-        <div className="mx-auto flex h-[72px] max-w-[1200px] items-center gap-7 px-5 sm:px-8">
+        <div className="mx-auto flex h-[72px] max-w-[1200px] items-center gap-3 px-5 sm:gap-7 sm:px-8">
           <Link href={SITE.home} aria-label="swypejobs home" aria-current={current("home")} className="inline-flex min-h-11 items-center">
             <Logo size={25} />
           </Link>
@@ -127,7 +127,7 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
             </Link>
             <Link
               href={SITE.signup}
-              className="inline-flex h-11 items-center rounded-full bg-mk-brand px-[22px] text-[15px] font-semibold text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-mk-brand px-4 sm:px-[22px] text-[15px] font-semibold text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand"
             >
               Sign up
             </Link>

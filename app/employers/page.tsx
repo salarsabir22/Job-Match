@@ -65,17 +65,17 @@ export default function EmployersPage() {
             <li key={href} className="border-t-2 border-mk-ink last:border-b-2">
               <Link
                 href={href}
-                className="group grid items-center gap-x-8 gap-y-2 py-7 text-mk-ink hover:text-mk-ink md:grid-cols-[56px_1fr_220px_auto]"
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-8 gap-y-2 py-7 text-mk-ink hover:text-mk-ink md:grid-cols-[56px_1fr_220px_auto]"
               >
                 <Icon className="h-8 w-8 text-mk-brand" strokeWidth={1.8} aria-hidden />
-                <span className="flex flex-col gap-1">
+                <span className="col-span-2 flex flex-col gap-1 md:col-span-1">
                   <span className="mk-wide text-[26px] font-extrabold leading-tight group-hover:underline group-hover:decoration-mk-accent group-hover:decoration-[3px] group-hover:underline-offset-4">
                     {title}
                   </span>
                   <span className="text-lg text-mk-muted">{text}</span>
                 </span>
-                <span className="text-base font-semibold text-mk-ink-2">{kicker}</span>
-                <ArrowRight className="hidden h-6 w-6 transition-transform group-hover:translate-x-1 md:block" aria-hidden />
+                <span className="col-span-2 text-base font-semibold text-mk-ink-2 md:col-span-1">{kicker}</span>
+                <ArrowRight className="col-start-2 row-start-1 h-6 w-6 transition-transform group-hover:translate-x-1 md:col-start-auto md:row-start-auto" aria-hidden />
               </Link>
             </li>
           ))}

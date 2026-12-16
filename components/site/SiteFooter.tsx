@@ -101,9 +101,9 @@ export function SiteFooter() {
             <span className="text-[15px] leading-[1.55] text-mk-on-brand-2">The career network for early talent in Pakistan.</span>
             <NewsletterForm />
           </div>
-          <div className="flex flex-wrap gap-12">
+          <div className="grid w-full grid-cols-2 gap-x-6 gap-y-10 sm:flex sm:w-auto sm:flex-wrap sm:gap-12">
             {COLUMNS.map((col) => (
-              <div key={col.title} className="flex min-w-[160px] flex-col gap-2.5">
+              <div key={col.title} className="flex min-w-0 flex-col gap-2.5 sm:min-w-[160px]">
                 <span className="text-[15px] font-bold">{col.title}</span>
                 {col.links.map((l) => (
                   <Link key={l.label} className={fl} href={l.href}>
@@ -112,7 +112,7 @@ export function SiteFooter() {
                 ))}
               </div>
             ))}
-            <div className="flex min-w-[160px] flex-col gap-2.5">
+            <div className="flex min-w-0 flex-col gap-2.5 sm:min-w-[160px]">
               <span className="text-[15px] font-bold">Company</span>
               <Link className={fl} href={SITE.story}>
                 Our story
