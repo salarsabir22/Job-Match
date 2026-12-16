@@ -21,12 +21,12 @@ export default function JobSeekersPage() {
         lede="Real employers. Clear details. One swipe to apply."
         actions={
           <>
-            <PillLink href={SITE.signup} size="lg">
+            <PillLink href={SITE.signup}>
               Create your profile
             </PillLink>
             <div className="flex flex-wrap gap-2">
               {KINDS.map((k) => (
-                <span key={k} className="rounded-full border border-sj-line bg-white px-3.5 py-1.5 text-sm font-medium text-sj-ink-2">
+                <span key={k} className="rounded-md bg-mk-paper-2 px-3 py-1 text-[15px] font-medium text-mk-ink-2">
                   {k}
                 </span>
               ))}
@@ -48,7 +48,7 @@ export default function JobSeekersPage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead eyebrow="Why SwypeJobs" title="Job hunting, done right." />
+        <SectionHead title="Job hunting, done right." />
         <StatCards
           items={[
             { big: "1 card", title: "All the details", text: "Company, city and team up front." },
@@ -59,7 +59,6 @@ export default function JobSeekersPage() {
       </Section>
 
       <Split
-        eyebrow="Track"
         title="Know exactly where you stand."
         lede="Every application, live."
         items={["Live status updates", "Interview reminders", "Similar jobs if one closes"]}
@@ -71,7 +70,6 @@ export default function JobSeekersPage() {
       />
       <Split
         reverse
-        eyebrow="Community"
         title="Learn from people who've done it."
         lede="Recruiters answer live every Thursday."
         items={["Groups by topic and city", "Real recruiters", "Safe and moderated"]}
@@ -82,7 +80,6 @@ export default function JobSeekersPage() {
         }
       />
       <Split
-        eyebrow="Events"
         title="Fairs, workshops, CV reviews."
         lede="Book your spot in one tap."
         items={["Online and in person", "From us and your school", "Never pay to apply"]}
@@ -95,19 +92,19 @@ export default function JobSeekersPage() {
 
       <Section className="pb-[88px]">
         <SectionHead title="For every kind of start." />
-        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+        <ul className="m-0 grid list-none gap-x-10 gap-y-8 p-0" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
           {[
             ["Still studying", "Internships and part-time."],
             ["Fresh graduate", "Your first full-time job."],
             ["Diploma or self-taught", "Skills over degrees."],
             ["Switching careers", "A fresh start."],
           ].map(([t, d]) => (
-            <div key={t} className="flex flex-col gap-2 rounded-[22px] border border-sj-line bg-white p-7">
+            <li key={t} className="flex flex-col gap-2 border-t-2 border-mk-ink pt-5">
               <span className="text-xl font-bold">{t}</span>
-              <span className="text-sm text-sj-muted">{d}</span>
-            </div>
+              <span className="text-base text-mk-muted">{d}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <Faq

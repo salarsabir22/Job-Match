@@ -94,6 +94,23 @@
   --sj-red: #B42318;
   --sj-red-bg: #FEECEB;
   --sj-dot: #2B63F0;
+
+  /* Marketing site v2 (field green + marigold). Used only under .mk */
+  --mk-field: #0C3B2E;
+  --mk-field-2: #134A3A;
+  --mk-paper: #F3F5F1;
+  --mk-paper-2: #E7ECE5;
+  --mk-card: #FFFFFF;
+  --mk-ink: #0D1F18;
+  --mk-ink-2: #34463E;
+  --mk-muted: #55665E;
+  --mk-line: #D5DDD5;
+  --mk-line-field: rgba(243, 245, 241, 0.18);
+  --mk-on-field: #F3F5F1;
+  --mk-on-field-2: #B9CBC2;
+  --mk-marigold: #F2B33D;
+  --mk-marigold-2: #E5A01F;
+  --mk-coral: #C7432B;
 }
 
 /* Logged-in product: Handshake/LinkedIn navy on dark (marketing stays on :root) */
@@ -165,6 +182,22 @@
   --color-sj-red: var(--sj-red);
   --color-sj-red-bg: var(--sj-red-bg);
   --color-sj-dot: var(--sj-dot);
+  --color-mk-field: var(--mk-field);
+  --color-mk-field-2: var(--mk-field-2);
+  --color-mk-paper: var(--mk-paper);
+  --color-mk-paper-2: var(--mk-paper-2);
+  --color-mk-card: var(--mk-card);
+  --color-mk-ink: var(--mk-ink);
+  --color-mk-ink-2: var(--mk-ink-2);
+  --color-mk-muted: var(--mk-muted);
+  --color-mk-line: var(--mk-line);
+  --color-mk-line-field: var(--mk-line-field);
+  --color-mk-on-field: var(--mk-on-field);
+  --color-mk-on-field-2: var(--mk-on-field-2);
+  --color-mk-marigold: var(--mk-marigold);
+  --color-mk-marigold-2: var(--mk-marigold-2);
+  --color-mk-coral: var(--mk-coral);
+  --font-mk: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -799,4 +832,49 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .sj-nudge, .sj-demo .sj-card { animation: none; }
+}
+
+/* ─── Marketing site v2: field green + marigold (Dec 2026) ───────── */
+.mk {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  background: var(--mk-paper);
+  color: var(--mk-ink);
+  font-size: 17px;
+  --tone-muted: var(--mk-muted);
+  --tone-line: var(--mk-line);
+  --tone-accent: var(--mk-field);
+}
+/* Headlines: Archivo at its expanded width. */
+.mk-wide {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.mk p { text-wrap: pretty; }
+.mk :focus-visible {
+  outline: 3px solid var(--mk-marigold);
+  outline-offset: 3px;
+}
+.mk .mk-on-light :focus-visible,
+.mk .mk-on-light:focus-visible {
+  outline-color: var(--mk-field);
+}
+.mk ::selection { background: var(--mk-marigold); color: var(--mk-ink); }
+
+/* The one orchestrated moment: the match stamp when a card is sent. */
+.mk-match { animation: mk-match 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+@keyframes mk-match {
+  from { transform: translate(-50%, 12px) scale(0.86) rotate(-4deg); opacity: 0; }
+  to { transform: translate(-50%, 0) scale(1) rotate(-2deg); opacity: 1; }
+}
+/* A single hint on load that the top card moves. Not repeated. */
+.mk-hint .mk-top-card { animation: mk-hint 1.4s ease-in-out 1.2s 1 both; }
+@keyframes mk-hint {
+  0%, 100% { transform: none; }
+  40%, 55% { transform: translate(70px, 3px) rotate(6deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mk-match, .mk-hint .mk-top-card { animation: none; }
+  .mk * { transition-duration: 0.01ms !important; }
 }

@@ -29,10 +29,10 @@ export default function EmployersPage() {
         lede="Pakistan's top early talent, fully profiled and one swipe away."
         actions={
           <>
-            <PillLink href={SITE.employerSignup} size="lg">
+            <PillLink href={SITE.employerSignup}>
               Post a job free
             </PillLink>
-            <PillLink href={SITE.enterprise} variant="outline" size="lg">
+            <PillLink href={SITE.enterprise} variant="outline">
               Talk to sales
             </PillLink>
           </>
@@ -42,10 +42,10 @@ export default function EmployersPage() {
             preview={<CandidatesPreview />}
             topChip={
               <>
-                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-sj-lav text-[11px] font-bold text-sj-violet-deep">HA</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-mk-paper-2 text-[11px] font-bold text-mk-field">HA</span>
                 <span className="flex flex-col">
                   <span>New applicant</span>
-                  <span className="text-xs font-normal text-sj-muted">Hamza Ali · Graduate, 2022</span>
+                  <span className="text-xs font-normal text-mk-muted">Hamza Ali · Graduate, 2022</span>
                 </span>
               </>
             }
@@ -59,30 +59,30 @@ export default function EmployersPage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead eyebrow="Solutions" title="Built for every team. From first hire to graduate programme." />
-        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
+        <SectionHead title="Built for every team. From first hire to graduate programme." />
+        <ul className="m-0 flex list-none flex-col p-0">
           {SOLUTIONS.map(({ href, icon: Icon, kicker, title, text }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group flex flex-col gap-2.5 rounded-[28px] border border-sj-line bg-white p-8 text-sj-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:text-sj-ink hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
-            >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-sj-lav">
-                <Icon className="h-[26px] w-[26px] text-sj-violet" strokeWidth={1.8} />
-              </span>
-              <span className="mt-2 text-[13px] font-semibold text-sj-muted">{kicker}</span>
-              <span className="font-display text-[24px] font-bold tracking-[-0.03em]">{title}</span>
-              <span className="text-sm text-sj-muted">{text}</span>
-              <span className="mt-3 inline-flex items-center gap-1.5 font-semibold text-sj-violet-deep">
-                Learn more <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </Link>
+            <li key={href} className="border-t-2 border-mk-ink last:border-b-2">
+              <Link
+                href={href}
+                className="group grid items-center gap-x-8 gap-y-2 py-7 text-mk-ink hover:text-mk-ink md:grid-cols-[56px_1fr_220px_auto]"
+              >
+                <Icon className="h-8 w-8 text-mk-field" strokeWidth={1.8} aria-hidden />
+                <span className="flex flex-col gap-1">
+                  <span className="mk-wide text-[26px] font-extrabold leading-tight group-hover:underline group-hover:decoration-mk-marigold group-hover:decoration-[3px] group-hover:underline-offset-4">
+                    {title}
+                  </span>
+                  <span className="text-lg text-mk-muted">{text}</span>
+                </span>
+                <span className="text-base font-semibold text-mk-ink-2">{kicker}</span>
+                <ArrowRight className="hidden h-6 w-6 transition-transform group-hover:translate-x-1 md:block" aria-hidden />
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <Split
-        eyebrow="Post"
         title="Live in five minutes."
         lede="Role, city and team. Add pay if you like."
         items={["Free to post", "Ready-made templates", "Optional pay range, with a guide"]}
@@ -94,7 +94,6 @@ export default function EmployersPage() {
       />
       <Split
         reverse
-        eyebrow="Review"
         title="Shortlist in seconds."
         lede="Every applicant arrives fully profiled."
         items={["Right to shortlist, left to pass", "Smart filters", "Polite replies sent for you"]}
@@ -105,7 +104,6 @@ export default function EmployersPage() {
         }
       />
       <Split
-        eyebrow="Hire"
         title="Hire as one team."
         lede="Every candidate. Every stage. One board."
         items={["Drag and drop stages", "Team notes", "Book interviews in chat"]}
@@ -117,7 +115,7 @@ export default function EmployersPage() {
       />
 
       <Band tone="lav">
-        <SectionHead eyebrow="Reach" title="Reach talent everywhere. Not just a few campuses." />
+        <SectionHead title="Reach talent everywhere. Not just a few campuses." />
         <IconGrid
           items={[
             { icon: GraduationCap, title: "Universities", text: "Students and graduates." },
