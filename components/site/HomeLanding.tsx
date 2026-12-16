@@ -52,11 +52,18 @@ export function HomeLanding() {
       <section className="mk-dark bg-mk-brand text-mk-on-brand" style={toneVars(true)}>
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-12 gap-y-16 px-5 pb-20 pt-14 sm:px-8 sm:pb-24 sm:pt-20">
           <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-7">
-            <h1 className={`${h1Cls} sm:text-[68px]`}>Your first job. No connections needed.</h1>
-            <p className="m-0 max-w-[44ch] text-xl leading-normal text-mk-on-brand-2">
+            <h1 className={`${h1Cls} sm:text-[68px]`}>
+              <span className="mk-line">
+                <span>Your first job.</span>
+              </span>{" "}
+              <span className="mk-line">
+                <span>No connections needed.</span>
+              </span>
+            </h1>
+            <p className="mk-fade-in m-0 max-w-[44ch] text-xl leading-normal text-mk-on-brand-2">
               Pakistan&apos;s career network for students and graduates. Swipe to apply to real employers, and chat when they swipe back.
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="mk-fade-in mk-delay-2 flex flex-wrap items-center gap-3">
               <PillLink href={SITE.signup} variant="accent">
                 Sign up free
               </PillLink>
@@ -83,7 +90,7 @@ export function HomeLanding() {
                   <span aria-hidden className="mk-wide w-6 shrink-0 font-extrabold">
                     {i + 1}
                   </span>
-                  {t}
+                  <span className="mk-strike">{t}</span>
                 </li>
               ))}
             </ol>
@@ -132,8 +139,8 @@ export function HomeLanding() {
         <div className="grid gap-x-8 gap-y-14" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))" }}>
           {PLATFORM.map((p) => (
             <div key={p.title} className="flex flex-col gap-5">
-              <div aria-hidden className="flex h-[280px] items-start justify-end overflow-hidden rounded-[20px] bg-mk-paper-2 pl-8 pt-8 sm:h-[330px] sm:pl-12 sm:pt-12">
-                <div className="pointer-events-none w-full max-w-[500px]">{p.preview}</div>
+              <div aria-hidden className="flex h-[280px] items-start justify-end overflow-clip rounded-[20px] bg-mk-paper-2 pl-8 pt-8 sm:h-[330px] sm:pl-12 sm:pt-12">
+                <div className="mk-surface pointer-events-none w-full max-w-[500px]">{p.preview}</div>
               </div>
               <div className="flex flex-col gap-1.5">
                 <h3 className="mk-wide m-0 text-2xl font-extrabold">{p.title}</h3>

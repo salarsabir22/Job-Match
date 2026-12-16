@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { animate, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from "framer-motion"
 import { Check, X } from "lucide-react"
 
 const JOBS = [
@@ -11,53 +12,158 @@ const JOBS = [
   { kind: "Internship", city: "Karachi", title: "Marketing intern", co: "Arzoo Retail", where: "Hybrid, 3 months", tags: ["Canva", "Social media"], foot: "Brand marketing team" },
 ]
 
-const EASE = "transform .5s cubic-bezier(.3,.8,.3,1), opacity .4s"
-/** Cards underneath sit slightly askew, like a stack on a table. */
-const REST = ["none", "translate(10px, 12px) rotate(3deg)", "translate(-12px, 20px) rotate(-4deg)"]
+/** Where each depth sits: the cards underneath lie slightly askew, like a stack on a table. */
+const SLOT = [
+  { x: 0, y: 0, rotate: 0 },
+  { x: 10, y: 12, rotate: 3 },
+  { x: -12, y: 20, rotate: -4 },
+]
+const SPRING = { type: "spring", stiffness: 320, damping: 30 } as const
+/** A throw counts when it travels far enough or leaves the hand fast enough. */
+const THROW_DISTANCE = 100
+const THROW_SPEED = 600
 
-/** The home hero: a stack of job cards visitors can drag, click, or drive with the arrow keys. */
+type Fling = { dir: 1 | -1; id: number }
+
+function JobCard({
+  job,
+  depth,
+  fling,
+  hint,
+  dealing,
+  onThrow,
+  onGone,
+  onTouch,
+}: {
+  job: (typeof JOBS)[number]
+  depth: number
+  fling: Fling | null
+  hint: boolean
+  dealing: boolean
+  onThrow: (dir: 1 | -1) => void
+  onGone: () => void
+  onTouch: () => void
+}) {
+  const top = depth === 0
+  const reduce = useReducedMotion()
+  const x = useMotionValue(0)
+  const rotate = useTransform(x, [-220, 220], [-18, 18])
+  const yes = useTransform(x, [20, THROW_DISTANCE], [0, 1])
+  const no = useTransform(x, [-THROW_DISTANCE, -20], [1, 0])
+  // Fixed at mount: cards on the table at load are dealt; later ones slide in. Switching
+  // the class later would restart the animation and flash the card.
+  const [entry] = useState(() =>
+    dealing ? { cls: "mk-deal", delay: `${0.15 + (2 - depth) * 0.13}s` } : { cls: "mk-card-in", delay: undefined }
+  )
+
+  // Leave the table in the thrown direction, then hand over to the next card.
+  useEffect(() => {
+    if (!top || !fling) return
+    const c = animate(x, fling.dir * 620, { duration: reduce ? 0.16 : 0.36, ease: [0.4, 0, 1, 1] })
+    c.then(onGone)
+    return () => c.stop()
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per throw
+  }, [fling?.id, top])
+
+  // One nudge after the deal, until the visitor touches the deck.
+  useEffect(() => {
+    if (!top || !hint || reduce) return
+    const c = animate(x, [0, 72, 0], { duration: 1.3, delay: 1.9, ease: "easeInOut", times: [0, 0.45, 1] })
+    return () => c.stop()
+  }, [top, hint, reduce, x])
+
+  const onDragEnd = (_: unknown, info: PanInfo) => {
+    const { offset, velocity } = info
+    if (Math.abs(offset.x) > THROW_DISTANCE || Math.abs(velocity.x) > THROW_SPEED) {
+      onThrow(offset.x + velocity.x * 0.1 > 0 ? 1 : -1)
+    } else {
+      animate(x, 0, SPRING)
+    }
+  }
+
+  return (
+    <motion.div
+      aria-hidden={!top}
+      initial={false}
+      animate={SLOT[depth]}
+      transition={SPRING}
+      className={`absolute inset-0 ${entry.cls}`}
+      style={{ zIndex: 3 - depth, animationDelay: entry.delay }}
+    >
+      <motion.div
+        drag={top && !fling ? "x" : false}
+        dragMomentum={false}
+        onPointerDown={top ? onTouch : undefined}
+        onDragEnd={onDragEnd}
+        style={{ x, rotate }}
+        className={`flex h-full flex-col rounded-[20px] bg-mk-card p-6 text-mk-ink shadow-[0_24px_40px_-24px_rgba(0,0,0,.6)] ${top ? "cursor-grab active:cursor-grabbing" : ""}`}
+      >
+        <motion.span
+          style={{ opacity: yes }}
+          className="mk-wide absolute right-5 top-5 rotate-[10deg] rounded-md border-[3px] border-mk-brand px-2 py-0.5 text-sm font-extrabold text-mk-brand"
+        >
+          Interested
+        </motion.span>
+        <motion.span
+          style={{ opacity: no }}
+          className="mk-wide absolute left-5 top-5 -rotate-[10deg] rounded-md border-[3px] border-mk-coral px-2 py-0.5 text-sm font-extrabold text-mk-coral"
+        >
+          Pass
+        </motion.span>
+        <span className="mt-9 flex items-center justify-between text-sm font-semibold text-mk-muted">
+          <span>{job.kind}</span>
+          <span>{job.city}</span>
+        </span>
+        <span className="mk-wide mt-4 text-[26px] font-extrabold leading-[1.02]">{job.title}</span>
+        <span className="mt-3 text-base font-semibold">{job.co}</span>
+        <span className="text-[15px] text-mk-muted">{job.where}</span>
+        <span className="mt-5 flex flex-wrap gap-2">
+          {job.tags.map((t) => (
+            <span key={t} className="rounded-full border-2 border-mk-line px-3 py-0.5 text-sm font-semibold text-mk-ink-2">
+              {t}
+            </span>
+          ))}
+        </span>
+        <span className="mt-auto border-t-2 border-dashed border-mk-line pt-4 text-[15px] font-bold">{job.foot}</span>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/** The home hero: a stack of job cards visitors can throw, click, or drive with the arrow keys. */
 export function SwipeDemo() {
   const [n, setN] = useState(0)
   const [sent, setSent] = useState(0)
-  const [fly, setFly] = useState(0)
-  const [snap, setSnap] = useState(false)
+  const [fling, setFling] = useState<Fling | null>(null)
   const [match, setMatch] = useState<{ id: number; text: string } | null>(null)
   const [hint, setHint] = useState(true)
-  const drag = useRef<{ x: number; dx: number; el: HTMLDivElement } | null>(null)
+  const [dealing, setDealing] = useState(true)
+  const ids = useRef(0)
   const timers = useRef<number[]>([])
-  const matchId = useRef(0)
 
-  useEffect(() => () => timers.current.forEach((t) => window.clearTimeout(t)), [])
+  useEffect(() => {
+    const list = timers.current
+    list.push(window.setTimeout(() => setDealing(false), 1500))
+    return () => list.forEach((t) => window.clearTimeout(t))
+  }, [])
 
-  const later = (fn: () => void, ms: number) => {
-    timers.current.push(window.setTimeout(fn, ms))
-  }
-
-  const fling = (d: 1 | -1) => {
-    if (fly) return
+  const throwCard = (dir: 1 | -1) => {
+    if (fling) return
     const job = JOBS[n % JOBS.length]
-    const nextSent = sent + (d > 0 ? 1 : 0)
+    const id = ++ids.current
     setHint(false)
-    setFly(d)
-    setSent(nextSent)
-    if (d > 0) {
-      const id = ++matchId.current
+    setFling({ dir, id })
+    if (dir > 0) {
+      const nextSent = sent + 1
+      setSent(nextSent)
       setMatch({ id, text: nextSent >= 3 ? "That's 3. Sign up to send real ones." : `Sent to ${job.co}` })
-      later(() => setMatch((m) => (m?.id === id ? null : m)), 2600)
+      timers.current.push(window.setTimeout(() => setMatch((m) => (m?.id === id ? null : m)), 2600))
     }
-    later(() => {
-      setN((v) => v + 1)
-      setFly(0)
-      setSnap(true)
-      later(() => setSnap(false), 40)
-    }, 460)
   }
 
-  const stamps = (el: HTMLElement, dx: number) => {
-    const y = el.querySelector<HTMLElement>("[data-st=y]")
-    const no = el.querySelector<HTMLElement>("[data-st=n]")
-    if (y) y.style.opacity = String(Math.max(0, Math.min(1, dx / 100)))
-    if (no) no.style.opacity = String(Math.max(0, Math.min(1, -dx / 100)))
+  const next = () => {
+    setN((v) => v + 1)
+    setFling(null)
   }
 
   return (
@@ -66,107 +172,33 @@ export function SwipeDemo() {
         tabIndex={0}
         role="group"
         aria-roledescription="job card stack"
-        aria-label="Sample job cards. Drag a card, or press the left arrow to pass and the right arrow to show interest."
+        aria-label="Sample job cards. Drag or throw a card, or press the left arrow to pass and the right arrow to show interest."
         onKeyDown={(e) => {
-          if (e.key === "ArrowRight") {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
             e.preventDefault()
-            fling(1)
-          }
-          if (e.key === "ArrowLeft") {
-            e.preventDefault()
-            fling(-1)
+            throwCard(e.key === "ArrowRight" ? 1 : -1)
           }
         }}
-        className={`relative h-[400px] w-[min(330px,82vw)] cursor-grab touch-none select-none rounded-[22px] active:cursor-grabbing ${hint ? "mk-hint" : ""}`}
+        className="relative h-[400px] w-[min(330px,82vw)] select-none rounded-[22px]"
       >
-        {[2, 1, 0].map((k) => {
-          const job = JOBS[(n + k) % JOBS.length]
-          const top = k === 0
-          let transform = REST[k]
-          let opacity = 1
-          if (top && fly) {
-            transform = `translateX(${fly * 140}%) rotate(${fly * 18}deg)`
-            opacity = 0
-          }
+        {[2, 1, 0].map((depth) => {
+          const index = n + depth
           return (
-            <div
-              key={`${n + k}`}
-              aria-hidden={!top}
-              className={`absolute inset-0 flex flex-col rounded-[20px] bg-mk-card p-6 text-mk-ink shadow-[0_24px_40px_-24px_rgba(0,0,0,.6)] ${top ? "mk-top-card" : ""}`}
-              style={{ transform, opacity, zIndex: 3 - k, transition: snap ? "none" : EASE }}
-              onPointerDown={(e) => {
-                if (!top || fly) return
-                const el = e.currentTarget
-                drag.current = { x: e.clientX, dx: 0, el }
-                el.style.transition = "none"
-                setHint(false)
-                try {
-                  el.setPointerCapture(e.pointerId)
-                } catch {
-                  /* older browsers */
-                }
-              }}
-              onPointerMove={(e) => {
-                const d = drag.current
-                if (!top || !d) return
-                d.dx = e.clientX - d.x
-                d.el.style.transform = `translate(${d.dx}px,${d.dx * 0.04}px) rotate(${d.dx / 16}deg)`
-                stamps(d.el, d.dx)
-              }}
-              onPointerUp={() => {
-                const d = drag.current
-                if (!top || !d) return
-                drag.current = null
-                d.el.style.transition = EASE
-                stamps(d.el, 0)
-                if (Math.abs(d.dx) > 90) {
-                  d.el.style.transform = ""
-                  fling(d.dx > 0 ? 1 : -1)
-                } else {
-                  d.el.style.transform = "none"
-                }
-              }}
-              onPointerCancel={() => {
-                const d = drag.current
-                if (!d) return
-                drag.current = null
-                d.el.style.transition = EASE
-                d.el.style.transform = "none"
-                stamps(d.el, 0)
-              }}
-            >
-              <span
-                data-st="y"
-                className="mk-wide absolute right-5 top-5 rotate-[10deg] rounded-md border-[3px] border-mk-brand px-2 py-0.5 text-sm font-extrabold text-mk-brand opacity-0"
-              >
-                Interested
-              </span>
-              <span
-                data-st="n"
-                className="mk-wide absolute left-5 top-5 -rotate-[10deg] rounded-md border-[3px] border-mk-coral px-2 py-0.5 text-sm font-extrabold text-mk-coral opacity-0"
-              >
-                Pass
-              </span>
-              <span className="mt-9 flex items-center justify-between text-sm font-semibold text-mk-muted">
-                <span>{job.kind}</span>
-                <span>{job.city}</span>
-              </span>
-              <span className="mk-wide mt-4 text-[26px] font-extrabold leading-[1.02]">{job.title}</span>
-              <span className="mt-3 text-base font-semibold">{job.co}</span>
-              <span className="text-[15px] text-mk-muted">{job.where}</span>
-              <span className="mt-5 flex flex-wrap gap-2">
-                {job.tags.map((t) => (
-                  <span key={t} className="rounded-full border-2 border-mk-line px-3 py-0.5 text-sm font-semibold text-mk-ink-2">
-                    {t}
-                  </span>
-                ))}
-              </span>
-              <span className="mt-auto border-t-2 border-dashed border-mk-line pt-4 text-[15px] font-bold">{job.foot}</span>
-            </div>
+            <JobCard
+              key={index}
+              job={JOBS[index % JOBS.length]}
+              depth={depth}
+              fling={depth === 0 ? fling : null}
+              hint={hint}
+              dealing={dealing}
+              onThrow={throwCard}
+              onGone={next}
+              onTouch={() => setHint(false)}
+            />
           )
         })}
 
-        <div role="status" aria-live="polite" className="pointer-events-none absolute -bottom-6 left-1/2 z-10 w-max max-w-[110%]">
+        <div role="status" className="pointer-events-none absolute -bottom-6 left-1/2 z-10 w-max max-w-[110%]">
           {match ? (
             <span
               key={match.id}
@@ -183,28 +215,28 @@ export function SwipeDemo() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-6">
+      <div className="mk-fade-in mk-delay-3 mt-4 flex items-center gap-6">
         <button
           type="button"
-          onClick={() => fling(-1)}
-          className="inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-mk-on-brand/50 text-mk-on-brand transition-colors hover:border-mk-coral hover:bg-mk-coral"
+          onClick={() => throwCard(-1)}
+          className="inline-flex h-16 w-16 items-center justify-center rounded-full border-2 border-mk-on-brand/50 text-mk-on-brand transition-[background-color,border-color,scale] duration-150 hover:border-mk-coral hover:bg-mk-coral active:scale-90"
         >
           <X className="h-6 w-6" strokeWidth={3} aria-hidden />
           <span className="sr-only">Pass</span>
         </button>
-        <span className="min-w-[72px] text-center text-sm font-semibold text-mk-on-brand-2">
+        <span key={sent} className={`min-w-[72px] text-center text-sm font-semibold text-mk-on-brand-2 ${sent ? "mk-pop" : ""}`}>
           {sent} sent
         </span>
         <button
           type="button"
-          onClick={() => fling(1)}
-          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mk-accent text-mk-ink transition-colors hover:bg-mk-accent-2"
+          onClick={() => throwCard(1)}
+          className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-mk-accent text-mk-ink transition-[background-color,scale] duration-150 hover:bg-mk-accent-2 active:scale-90"
         >
           <Check className="h-7 w-7" strokeWidth={3} aria-hidden />
           <span className="sr-only">Show interest</span>
         </button>
       </div>
-      <p className="m-0 text-center text-[15px] text-mk-on-brand-2">Try it: drag the top card, or use the buttons.</p>
+      <p className="mk-fade-in mk-delay-3 m-0 text-center text-[15px] text-mk-on-brand-2">Try it: drag the top card, or use the buttons.</p>
     </div>
   )
 }
