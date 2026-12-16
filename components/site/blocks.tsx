@@ -2,34 +2,26 @@ import Link from "next/link"
 import { Check, type LucideIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-/*
- * Marketing building blocks (Dec 2026 redesign v2: SwypeJobs violet + lime).
- * Sections are full-bleed and square. Cards are reserved for real objects
- * (job cards, plans, product screens); lists of features sit on rules instead.
- * Inside a `dark` band, `--tone-*` variables flip muted text and rules.
- */
-
 /* ─── Layout ─────────────────────────────────────────────────────── */
 
 export type BandTone = "hero" | "violet" | "lav" | "sand" | "lime"
 
-const DARK: BandTone[] = ["violet", "lime"]
-
 const BAND_BG: Record<BandTone, string> = {
-  hero: "",
-  violet: "bg-mk-brand text-mk-on-brand",
-  lime: "bg-mk-brand text-mk-on-brand",
-  lav: "bg-mk-paper-2",
-  sand: "bg-mk-paper-2",
+  hero: "bg-[linear-gradient(170deg,#E9E2FF_0%,#F4F0FF_55%,#FBFAFF_100%)] text-sj-ink",
+  violet: "bg-[linear-gradient(150deg,#7B5CFF_0%,#5531EC_100%)] text-white",
+  lav: "bg-[#EFEAFF] text-sj-ink",
+  sand: "bg-[#ECE8E1] text-sj-ink",
+  lime: "bg-sj-lime text-sj-ink",
 }
 
-/** Full-bleed section. `violet`/`lime` are the deep-violet bands; `lav`/`sand` the quiet lavender. */
+/** Full-bleed rounded panel (40px corners, 16px gutter) used for every coloured section. */
 export function Band({
   tone,
   children,
   className,
   innerClassName,
   id,
+  first,
 }: {
   tone: BandTone
   children: React.ReactNode
@@ -38,28 +30,21 @@ export function Band({
   id?: string
   first?: boolean
 }) {
-  const dark = DARK.includes(tone)
   return (
-    <section id={id} className={cn(BAND_BG[tone], dark ? "mk-dark" : "mk-on-light", className)} style={toneVars(dark)}>
-      <div className={cn("mx-auto flex max-w-[1200px] flex-col gap-11 px-5 py-16 sm:px-8 sm:py-24", innerClassName)}>{children}</div>
+    <section id={id} className={cn("px-2 sm:px-4", first ? "pt-3" : "py-3", className)}>
+      <div className={cn("relative mx-auto max-w-[1408px] overflow-hidden rounded-[28px] sm:rounded-[40px]", BAND_BG[tone])}>
+        <div className={cn("relative mx-auto flex max-w-[1240px] flex-col gap-11 px-6 py-14 sm:px-14 sm:py-[88px]", innerClassName)}>
+          {children}
+        </div>
+      </div>
     </section>
   )
 }
 
-export function toneVars(dark: boolean): React.CSSProperties {
-  return dark
-    ? ({ "--tone-muted": "var(--mk-on-brand-2)", "--tone-line": "var(--mk-line-brand)", "--tone-accent": "var(--mk-accent)" } as React.CSSProperties)
-    : ({ "--tone-muted": "var(--mk-muted)", "--tone-line": "var(--mk-line)", "--tone-accent": "var(--mk-brand)" } as React.CSSProperties)
-}
-
-/** Plain section on the page colour. */
+/** Plain (no background) section on the page colour. */
 export function Section({ children, className, id }: { children: React.ReactNode; className?: string; id?: string }) {
   return (
-    <section
-      id={id}
-      className={cn("mk-on-light mx-auto flex max-w-[1200px] flex-col gap-10 px-5 py-16 sm:px-8", className)}
-      style={toneVars(false)}
-    >
+    <section id={id} className={cn("mx-auto flex max-w-[1240px] flex-col gap-10 px-5 py-14 sm:px-8", className)}>
       {children}
     </section>
   )
@@ -67,16 +52,18 @@ export function Section({ children, className, id }: { children: React.ReactNode
 
 /* ─── Type ───────────────────────────────────────────────────────── */
 
-/** A short context line above a heading. Use only where it adds information. */
-export function Eyebrow({ children }: { children: React.ReactNode; tone?: string }) {
-  return <span className="text-[15px] font-semibold text-[var(--tone-muted)]">{children}</span>
+export function Eyebrow({ children, tone = "violet" }: { children: React.ReactNode; tone?: "violet" | "lime" }) {
+  return (
+    <span className={cn("text-sm font-semibold", tone === "lime" ? "text-sj-lime" : "text-sj-violet-deep")}>{children}</span>
+  )
 }
 
-export const h1Cls = "mk-wide m-0 text-[38px] font-extrabold leading-[0.98] sm:text-[58px]"
-export const h2Cls = "mk-wide m-0 text-[28px] font-extrabold leading-[1.04] sm:text-[40px]"
-
 export function H2({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={cn(h2Cls, className)}>{children}</h2>
+  return (
+    <h2 className={cn("m-0 font-display text-[30px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[42px]", className)}>
+      {children}
+    </h2>
+  )
 }
 
 export function SectionHead({
@@ -93,38 +80,31 @@ export function SectionHead({
   className?: string
 }) {
   return (
-    <div className={cn("flex max-w-[780px] flex-col gap-3.5", center && "mx-auto items-center text-center", className)}>
+    <div className={cn("flex max-w-[760px] flex-col gap-3", center && "mx-auto items-center text-center", className)}>
       {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <H2>{title}</H2>
-      {lede ? <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-[var(--tone-muted)]">{lede}</p> : null}
+      {lede ? <p className="m-0 text-lg text-sj-muted">{lede}</p> : null}
     </div>
   )
 }
 
 /* ─── Buttons ────────────────────────────────────────────────────── */
 
-type PillVariant = "dark" | "outline" | "white" | "outline-dark" | "violet" | "accent" | "outline-light"
+type PillVariant = "dark" | "outline" | "white" | "outline-dark" | "violet"
 
 const PILL: Record<PillVariant, string> = {
-  dark: "bg-mk-brand text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand",
-  violet: "bg-mk-brand text-mk-on-brand hover:bg-mk-brand-2 hover:text-mk-on-brand",
-  outline: "border-2 border-mk-ink/80 text-mk-ink hover:border-mk-ink hover:bg-mk-ink hover:text-mk-paper",
-  "outline-dark": "border-2 border-mk-ink/80 text-mk-ink hover:border-mk-ink hover:bg-mk-ink hover:text-mk-paper",
-  white: "bg-mk-accent text-mk-ink hover:bg-mk-accent-2 hover:text-mk-ink",
-  accent: "bg-mk-accent text-mk-ink hover:bg-mk-accent-2 hover:text-mk-ink",
-  "outline-light": "border-2 border-mk-on-brand/60 text-mk-on-brand hover:border-mk-on-brand hover:bg-mk-on-brand hover:text-mk-brand",
-}
-
-export const pillBase = "inline-flex min-h-12 items-center justify-center rounded-full px-7 text-base font-semibold transition-colors"
-
-export function pillCls(variant: PillVariant = "dark", className?: string) {
-  return cn(pillBase, PILL[variant], className)
+  dark: "bg-sj-ink text-white hover:text-white hover:bg-[#27272A]",
+  outline: "border border-sj-line-2 bg-white text-sj-ink hover:border-sj-ink",
+  white: "bg-white text-sj-ink hover:text-sj-ink hover:bg-white/90",
+  "outline-dark": "border border-sj-ink text-sj-ink hover:bg-sj-ink hover:text-white",
+  violet: "bg-sj-violet text-white hover:text-white hover:bg-sj-violet-deep",
 }
 
 export function PillLink({
   href,
   children,
   variant = "dark",
+  size = "md",
   className,
 }: {
   href: string
@@ -133,7 +113,12 @@ export function PillLink({
   size?: "md" | "lg"
   className?: string
 }) {
-  const cls = pillCls(variant, className)
+  const cls = cn(
+    "inline-flex items-center justify-center rounded-full font-semibold transition-colors",
+    size === "lg" ? "h-12 px-[30px] text-base" : "h-[54px] px-7 text-base",
+    PILL[variant],
+    className
+  )
   if (href.startsWith("mailto:") || href.startsWith("http") || href.startsWith("#")) {
     return (
       <a href={href} className={cls}>
@@ -150,12 +135,16 @@ export function PillLink({
 
 /* ─── Pieces ─────────────────────────────────────────────────────── */
 
-export function Checklist({ items }: { items: string[]; tone?: string }) {
+export function Checklist({ items, tone = "violet" }: { items: string[]; tone?: "violet" | "lime" }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-3 p-0">
       {items.map((item) => (
-        <li key={item} className="flex gap-3 text-base">
-          <Check className="mt-0.5 h-5 w-5 shrink-0 text-[var(--tone-accent)]" strokeWidth={2.6} aria-hidden />
+        <li key={item} className="flex gap-2.5 text-[14px]">
+          <Check
+            className={cn("mt-0.5 h-[22px] w-[22px] shrink-0", tone === "lime" ? "text-sj-lime" : "text-sj-violet")}
+            strokeWidth={2.4}
+            aria-hidden
+          />
           {item}
         </li>
       ))}
@@ -165,7 +154,16 @@ export function Checklist({ items }: { items: string[]; tone?: string }) {
 
 export type PreviewTint = "peach" | "lav" | "mint" | "sky" | "lime" | "glass"
 
-/** Flat panel holding a product screen. `glass` sits on the violet band. */
+const TINT: Record<PreviewTint, string> = {
+  peach: "bg-[linear-gradient(160deg,#FFEDE3_0%,#FFF8F3_100%)]",
+  lav: "bg-[linear-gradient(160deg,#EFEAFF_0%,#FBFAFF_100%)]",
+  mint: "bg-[linear-gradient(160deg,#E3F5EC_0%,#F6FCF9_100%)]",
+  sky: "bg-[linear-gradient(160deg,#E6EEFF_0%,#F7F9FF_100%)]",
+  lime: "bg-[#F1FAD6]",
+  glass: "bg-white/12",
+}
+
+/** Soft tinted panel holding a product preview. */
 export function PreviewPanel({
   tint = "lav",
   children,
@@ -179,8 +177,8 @@ export function PreviewPanel({
     <div
       aria-hidden
       className={cn(
-        "flex items-center justify-center overflow-hidden rounded-[20px] p-5 sm:p-10",
-        tint === "glass" ? "bg-mk-brand-2" : "bg-mk-paper-2",
+        "flex items-center justify-center overflow-hidden rounded-[28px] border border-[rgba(14,14,16,.05)] p-5 sm:p-9",
+        TINT[tint],
         className
       )}
     >
@@ -189,15 +187,16 @@ export function PreviewPanel({
   )
 }
 
-/** Text + checklist on one side, a product screen on the other. */
+/** Text + checklist on one side, a preview on the other. */
 export function Split({
+  eyebrow,
   title,
   lede,
   items,
   visual,
   reverse,
 }: {
-  eyebrow?: string
+  eyebrow: string
   title: string
   lede?: string
   items?: string[]
@@ -205,13 +204,11 @@ export function Split({
   reverse?: boolean
 }) {
   return (
-    <section
-      className="mk-on-light mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-16 gap-y-10 px-5 py-14 sm:px-8"
-      style={toneVars(false)}
-    >
-      <div className={cn("flex min-w-0 flex-[1_1_340px] flex-col gap-5", reverse && "lg:order-2")}>
+    <section className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-16 px-5 py-14 sm:px-8">
+      <div className={cn("flex min-w-0 flex-[1_1_360px] flex-col gap-[18px]", reverse && "lg:order-2")}>
+        <Eyebrow>{eyebrow}</Eyebrow>
         <H2>{title}</H2>
-        {lede ? <p className="m-0 text-lg text-[var(--tone-muted)]">{lede}</p> : null}
+        {lede ? <p className="m-0 text-lg text-sj-muted">{lede}</p> : null}
         {items ? <Checklist items={items} /> : null}
       </div>
       <div className={cn("min-w-0 flex-[1.3_1_520px]", reverse && "lg:order-1")}>{visual}</div>
@@ -221,52 +218,66 @@ export function Split({
 
 export type IconItem = { icon: LucideIcon; title: string; text: string; eyebrow?: string }
 
-/** Features on rules: icon, title, one line. No card chrome. */
-export function IconGrid({ items, min = 240 }: { items: IconItem[]; min?: number; surface?: "white" | "line" }) {
+/** Grid of icon cards. `surface="white"` for cards on a coloured band. */
+export function IconGrid({
+  items,
+  min = 260,
+  surface = "white",
+}: {
+  items: IconItem[]
+  min?: number
+  surface?: "white" | "line"
+}) {
   return (
-    <ul
-      className="m-0 grid list-none gap-x-10 gap-y-9 p-0"
-      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}
-    >
-      {items.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="flex flex-col gap-2 border-t-2 border-[var(--tone-line)] pt-5">
-          <Icon className="mb-1 h-7 w-7 text-[var(--tone-accent)]" strokeWidth={1.8} aria-hidden />
+    <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}>
+      {items.map(({ icon: Icon, title, text, eyebrow }) => (
+        <div
+          key={title}
+          className={cn(
+            "flex flex-col gap-3 rounded-[22px] bg-white p-7",
+            surface === "line" ? "border border-sj-line" : "shadow-[0_1px_0_rgba(14,14,16,.04)]"
+          )}
+        >
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-sj-lav">
+            <Icon className="h-[26px] w-[26px] text-sj-violet" strokeWidth={1.8} aria-hidden />
+          </span>
+          {eyebrow ? <span className="text-[13px] font-semibold text-sj-muted">{eyebrow}</span> : null}
           <span className="text-xl font-bold">{title}</span>
-          <span className="text-base leading-relaxed text-[var(--tone-muted)]">{text}</span>
-        </li>
+          <span className="text-sm text-sj-muted">{text}</span>
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
 
 export function StatCards({ items }: { items: { big: string; title: string; text: string }[] }) {
   return (
-    <ul className="m-0 grid list-none gap-x-10 gap-y-9 p-0" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
+    <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
       {items.map((s) => (
-        <li key={s.title} className="flex flex-col gap-2 border-t-2 border-mk-ink pt-5">
-          <span className="mk-wide text-[52px] font-extrabold leading-none">{s.big}</span>
-          <span className="mt-2 text-xl font-bold">{s.title}</span>
-          <span className="text-base text-[var(--tone-muted)]">{s.text}</span>
-        </li>
+        <div
+          key={s.title}
+          className="flex flex-col gap-2 rounded-[28px] border border-sj-line bg-white p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
+        >
+          <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{s.big}</span>
+          <span className="text-xl font-bold">{s.title}</span>
+          <span className="text-sm text-sj-muted">{s.text}</span>
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
 
-/** A real sequence, so it is numbered. */
 export function Steps({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <ol className="m-0 grid list-none gap-x-10 gap-y-9 p-0" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+    <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
       {items.map((s, i) => (
-        <li key={s.title} className="flex flex-col gap-2 border-t-2 border-[var(--tone-line)] pt-5">
-          <span aria-hidden className="mk-wide text-[44px] font-extrabold leading-none text-[var(--tone-accent)]">
-            {i + 1}
-          </span>
-          <span className="mt-3 text-xl font-bold">{s.title}</span>
-          <span className="text-base text-[var(--tone-muted)]">{s.text}</span>
-        </li>
+        <div key={s.title} className="flex flex-col gap-2.5 rounded-[22px] bg-white p-7">
+          <span className="text-[13px] font-semibold text-sj-violet-deep">Step {i + 1}</span>
+          <span className="font-display text-[22px] font-bold tracking-[-0.03em]">{s.title}</span>
+          <span className="text-sm text-sj-muted">{s.text}</span>
+        </div>
       ))}
-    </ol>
+    </div>
   )
 }
 
@@ -286,24 +297,23 @@ export function Plans({ plans }: { plans: Plan[] }) {
         <div
           key={p.name}
           className={cn(
-            "flex flex-col gap-3 rounded-[20px] p-8",
-            p.featured ? "bg-mk-brand text-mk-on-brand" : "border-2 border-mk-line bg-mk-card"
+            "flex flex-col gap-3 rounded-[28px] p-8",
+            p.featured ? "bg-sj-ink text-white" : "border border-sj-line bg-white"
           )}
-          style={toneVars(!!p.featured)}
         >
-          <span className="text-[15px] font-semibold text-[var(--tone-muted)]">{p.name}</span>
-          <span className="mk-wide text-[34px] font-extrabold leading-none">{p.price}</span>
-          <span className="text-base text-[var(--tone-muted)]">{p.note}</span>
-          <ul className="my-3 flex list-none flex-col gap-2.5 p-0">
+          <span className={cn("text-sm font-semibold", p.featured ? "text-sj-lime" : "text-sj-violet-deep")}>{p.name}</span>
+          <span className="font-display text-[34px] font-bold leading-none tracking-[-0.04em]">{p.price}</span>
+          <span className={cn("text-sm", p.featured ? "text-white/70" : "text-sj-muted")}>{p.note}</span>
+          <ul className="my-2 flex list-none flex-col gap-2.5 p-0">
             {p.items.map((item) => (
-              <li key={item} className="flex gap-2.5 text-base">
-                <Check className="mt-0.5 h-5 w-5 shrink-0 text-[var(--tone-accent)]" strokeWidth={2.6} aria-hidden />
+              <li key={item} className="flex gap-2.5 text-sm">
+                <Check className={cn("h-5 w-5 shrink-0", p.featured ? "text-sj-lime" : "text-sj-violet")} strokeWidth={2.4} />
                 {item}
               </li>
             ))}
           </ul>
           <div className="mt-auto pt-2">
-            <PillLink href={p.cta.href} variant={p.featured ? "accent" : "dark"} className="w-full">
+            <PillLink href={p.cta.href} variant={p.featured ? "white" : "dark"} className="w-full">
               {p.cta.label}
             </PillLink>
           </div>
@@ -315,19 +325,19 @@ export function Plans({ plans }: { plans: Plan[] }) {
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Band tone="hero">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+    <Band tone="sand">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
         <H2>Questions, answered.</H2>
-        <div className="flex flex-col border-t-2 border-mk-ink">
+        <div className="flex flex-col gap-2.5">
           {items.map((f) => (
-            <details key={f.q} className="group border-b border-mk-line py-5">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group rounded-[18px] bg-white px-6 py-[22px]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <span className="text-2xl font-normal transition-transform group-open:rotate-45" aria-hidden>
+                <span className="text-2xl font-normal text-sj-muted transition-transform group-open:rotate-45" aria-hidden>
                   +
                 </span>
               </summary>
-              <p className="m-0 mt-2 max-w-[60ch] text-base leading-[1.6] text-mk-muted">{f.a}</p>
+              <p className="m-0 mt-3 text-base leading-[1.55] text-sj-muted">{f.a}</p>
             </details>
           ))}
         </div>
@@ -336,39 +346,35 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   )
 }
 
-/** Closing call to action on the violet band. */
 export function CtaBand({
   title,
   lede,
   actions,
-  children,
 }: {
   title: string
   lede: string
-  actions?: { href: string; label: string }[]
-  children?: React.ReactNode
+  actions: { href: string; label: string }[]
 }) {
   return (
-    <Band tone="lime" innerClassName="py-16 sm:py-24">
-      <div className="flex flex-wrap items-end justify-between gap-8">
-        <div className="flex max-w-[720px] flex-col gap-4">
-          <h2 className="mk-wide m-0 text-[34px] font-extrabold leading-[0.98] sm:text-[52px]">{title}</h2>
-          <p className="m-0 text-lg text-mk-on-brand-2">{lede}</p>
+    <Band tone="lime">
+      <div className="flex flex-wrap items-center justify-between gap-8">
+        <div className="flex max-w-[680px] flex-col gap-3.5">
+          <h2 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[48px]">{title}</h2>
+          <p className="m-0 text-[16px] text-[#27272A]">{lede}</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          {actions?.map((a, i) => (
-            <PillLink key={a.label} href={a.href} variant={i === 0 ? "accent" : "outline-light"}>
+          {actions.map((a, i) => (
+            <PillLink key={a.label} href={a.href} variant={i === 0 ? "dark" : "outline-dark"}>
               {a.label}
             </PillLink>
           ))}
-          {children}
         </div>
       </div>
     </Band>
   )
 }
 
-/** Small note laid over a hero screen, like a notification. */
+/** Small floating badge laid over hero previews. */
 export function FloatChip({
   children,
   className,
@@ -381,7 +387,7 @@ export function FloatChip({
   return (
     <div
       className={cn(
-        "absolute z-10 flex items-center gap-2.5 rounded-[14px] bg-mk-card px-3.5 py-2.5 text-sm font-semibold text-mk-ink shadow-[0_12px_28px_-12px_rgba(5,30,22,.55)]",
+        "absolute z-10 flex items-center gap-2.5 rounded-2xl border border-white bg-white/95 px-3.5 py-2.5 text-sm font-semibold shadow-[0_14px_30px_-14px_rgba(14,14,16,.4)]",
         className
       )}
     >
@@ -391,7 +397,7 @@ export function FloatChip({
   )
 }
 
-/** Top of every audience page: title on paper, product screen on a green panel. */
+/** Gradient hero used at the top of every marketing page. */
 export function PageHero({
   eyebrow,
   title,
@@ -400,7 +406,7 @@ export function PageHero({
   visual,
   extra,
 }: {
-  eyebrow?: string
+  eyebrow: string
   title: React.ReactNode
   lede: string
   actions: React.ReactNode
@@ -408,22 +414,24 @@ export function PageHero({
   extra?: React.ReactNode
 }) {
   return (
-    <section className="mk-on-light border-b border-mk-line" style={toneVars(false)}>
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-14 gap-y-12 px-5 pb-16 pt-12 sm:px-8 sm:pt-20">
-        <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-6">
-          {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h1 className={h1Cls}>{title}</h1>
-          <p className="m-0 max-w-[46ch] text-xl leading-normal text-mk-ink-2">{lede}</p>
-          <div className="flex flex-wrap items-center gap-3">{actions}</div>
-          {extra}
-        </div>
-        <div className="relative min-w-0 flex-[1.2_1_480px]">{visual}</div>
+    <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 py-14 sm:py-16">
+      <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
+        <span className="animate-in fade-in slide-in-from-bottom-3 text-sm font-semibold text-sj-violet-deep duration-500">{eyebrow}</span>
+        <h1 className="m-0 animate-in fade-in slide-in-from-bottom-3 font-display text-[38px] font-bold leading-none tracking-[-0.045em] duration-500 sm:text-[56px]">
+          {title}
+        </h1>
+        <p className="m-0 max-w-[540px] animate-in fade-in slide-in-from-bottom-3 text-xl leading-normal text-sj-ink-2 duration-700">
+          {lede}
+        </p>
+        <div className="flex animate-in fade-in slide-in-from-bottom-3 flex-wrap items-center gap-3 duration-700">{actions}</div>
+        {extra}
       </div>
-    </section>
+      <div className="relative min-w-0 flex-[1.2_1_480px]">{visual}</div>
+    </Band>
   )
 }
 
-/** Hero screen on a violet panel, with up to two notes. */
+/** Hero preview with two floating chips, as on every audience page. */
 export function HeroVisual({
   preview,
   topChip,
@@ -434,20 +442,20 @@ export function HeroVisual({
   bottomChip?: React.ReactNode
 }) {
   return (
-    <div className="relative">
-      {topChip ? <FloatChip className="-top-4 left-3 sm:-left-5">{topChip}</FloatChip> : null}
-      <PreviewPanel tint="glass" className="bg-mk-brand px-4 py-10 sm:px-10 sm:py-14">
+    <div className="relative px-2 py-8">
+      {topChip ? <FloatChip className="-top-1 left-0 sm:-left-4">{topChip}</FloatChip> : null}
+      <PreviewPanel tint="glass" className="bg-white/50 p-0 sm:p-0">
         {preview}
       </PreviewPanel>
-      {bottomChip ? <FloatChip className="-bottom-4 right-3 sm:-right-5">{bottomChip}</FloatChip> : null}
+      {bottomChip ? <FloatChip className="-bottom-1 right-0 sm:-right-4">{bottomChip}</FloatChip> : null}
     </div>
   )
 }
 
 export function Dot({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-mk-accent text-mk-ink", className)}>
-      <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+    <span className={cn("inline-flex h-7 w-7 items-center justify-center rounded-full bg-sj-lime text-xs font-bold text-sj-ink", className)}>
+      ✓
     </span>
   )
 }

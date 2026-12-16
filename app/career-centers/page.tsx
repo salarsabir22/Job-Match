@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react"
 import { BriefingRequest } from "@/components/waitlist/BriefingRequest"
-import { Band, CtaBand, Dot, Faq, FloatChip, H2, IconGrid, PageHero, PillLink, PreviewPanel, Section, SectionHead, Split, Steps, pillCls } from "@/components/site/blocks"
+import { Band, Dot, Faq, FloatChip, H2, IconGrid, PillLink, PreviewPanel, Section, SectionHead, Split, Steps } from "@/components/site/blocks"
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { CdcTodayPreview, ReportsPreview, ReviewPreview } from "@/components/site/previews"
 import { SITE } from "@/components/site/site-links"
@@ -26,10 +26,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/career-centers" },
 }
 
-function PartnerButton({ onField }: { onField?: boolean }) {
+const pillCls = "inline-flex items-center justify-center rounded-full font-semibold transition-colors h-12 px-[30px] text-base"
+
+function PartnerButton() {
   return (
     <BriefingRequest>
-      <button type="button" className={pillCls(onField ? "accent" : "dark")}>
+      <button type="button" className={`${pillCls} bg-sj-ink text-white hover:bg-[#27272A]`}>
         Partner with us
       </button>
     </BriefingRequest>
@@ -54,60 +56,62 @@ const VISIBILITY: [string, string][] = [
 export default function CareerCentersPage() {
   return (
     <MarketingShell active="centers">
-      <PageHero
-        eyebrow="For career centers"
-        title="Get every student hired."
-        lede="One app for jobs, events, advising and reports. Your students' data is our top priority."
-        actions={
-          <>
+      <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 pb-10 pt-14 sm:pt-[104px]">
+        <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
+          <span className="text-sm font-semibold text-sj-violet-deep">For career centers</span>
+          <h1 className="m-0 font-display text-[38px] font-bold leading-none tracking-[-0.045em] sm:text-[56px]">Get every student hired.</h1>
+          <p className="m-0 max-w-[540px] text-xl leading-normal text-sj-ink-2">
+            One app for jobs, events, advising and reports. Your students&apos; data is our top priority.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
             <PartnerButton />
-            <PillLink href="#privacy" variant="outline">
+            <PillLink href="#privacy" variant="outline" size="lg">
               Our privacy promise
             </PillLink>
-          </>
-        }
-        visual={
-          <div className="relative">
-            <FloatChip className="-top-4 left-3 sm:-left-5">
-              <Dot />
-              Job approved
-            </FloatChip>
-            <PreviewPanel tint="glass" className="bg-mk-brand px-4 py-10 sm:px-10 sm:py-14">
-              <CdcTodayPreview />
-            </PreviewPanel>
-            <FloatChip className="-bottom-4 right-3 sm:-right-5" icon={<ShieldCheck className="h-5 w-5 text-mk-brand" aria-hidden />}>
-              Data owned by your school
-            </FloatChip>
           </div>
-        }
-      />
+        </div>
+        <div className="relative min-w-0 flex-[1.2_1_480px] px-2 py-8">
+          <FloatChip className="-top-1 left-0 sm:-left-4">
+            <Dot />
+            Job approved
+          </FloatChip>
+          <PreviewPanel tint="glass" className="bg-white/50 p-0 sm:p-0">
+            <CdcTodayPreview />
+          </PreviewPanel>
+          <FloatChip className="-bottom-1 right-0 sm:-right-4" icon={<ShieldCheck className="h-5 w-5 text-sj-violet" />}>
+            Data owned by your school
+          </FloatChip>
+        </div>
+      </Band>
 
-      <Section className="flex-row flex-wrap items-start gap-14 py-20 sm:py-24">
+      <Section className="flex-row flex-wrap items-start gap-14 pt-[104px]">
         <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-4">
+          <span className="text-sm font-semibold text-sj-violet-deep">The problem today</span>
           <H2>Most jobs still reach students by email.</H2>
-          <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-mk-muted">
+          <p className="m-0 text-lg leading-relaxed text-sj-muted">
             At most universities in Pakistan, a job comes in by email and gets forwarded to every student. CVs come back to another
             inbox. Events live in WhatsApp groups. Placements sit in a spreadsheet.
           </p>
-          <p className="m-0 max-w-[60ch] text-lg leading-relaxed text-mk-muted">
+          <p className="m-0 text-lg leading-relaxed text-sj-muted">
             Students miss deadlines. Employers never hear back. And the career center can&apos;t see what worked.
           </p>
         </div>
-        <ul className="m-0 flex min-w-0 flex-[1_1_420px] list-none flex-col p-0">
+        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
           {TODAY.map((t) => (
-            <li key={t.tag} className="grid gap-x-5 gap-y-1 border-t-2 border-mk-line py-5 last:border-b-2 sm:grid-cols-[120px_1fr]">
-              <span className="text-[15px] font-semibold text-mk-muted">{t.tag}</span>
+            <div key={t.tag} className="flex items-start gap-4 rounded-[18px] border border-sj-line bg-white p-5">
+              <span className="w-[92px] shrink-0 rounded-full bg-sj-stone px-2.5 py-1 text-center text-xs font-semibold text-sj-ink-2">{t.tag}</span>
               <span className="flex min-w-0 flex-col gap-1">
-                <b className="font-semibold line-through decoration-mk-coral decoration-2">{t.title}</b>
-                <span className="text-base text-mk-muted">{t.text}</span>
+                <b className="truncate font-semibold">{t.title}</b>
+                <span className="text-sm text-sj-muted">{t.text}</span>
               </span>
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       </Section>
 
       <Section>
         <SectionHead
+          eyebrow="One app"
           title="Run your whole career center on one app."
           lede="Jobs, employers, events, advising and reports. No more email chains, WhatsApp groups and spreadsheets."
         />
@@ -126,6 +130,7 @@ export default function CareerCentersPage() {
       </Section>
 
       <Split
+        eyebrow="Review"
         title="Approve jobs in seconds."
         lede="Risky listings flagged before they reach students."
         items={["Verified employers", "Unclear details flagged", "Reject with a reason"]}
@@ -137,6 +142,7 @@ export default function CareerCentersPage() {
       />
       <Split
         reverse
+        eyebrow="Reports"
         title="Prove every placement."
         lede="Outcomes by programme, year and employer."
         items={["Small groups hidden", "Year on year", "Export in one click"]}
@@ -148,7 +154,7 @@ export default function CareerCentersPage() {
       />
 
       <Band tone="lav" id="privacy">
-        <SectionHead title="Student data is our top priority." />
+        <SectionHead eyebrow="Our privacy promise" title="Student data is our top priority." />
         <IconGrid
           min={300}
           items={[
@@ -168,24 +174,24 @@ export default function CareerCentersPage() {
       </Band>
 
       <Section className="py-[88px]">
-        <SectionHead title="What employers see." />
-        <div className="overflow-x-auto border-t-2 border-mk-ink">
+        <SectionHead eyebrow="Clear rules" title="What employers see." />
+        <div className="overflow-hidden rounded-[22px] border border-sj-line bg-white">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr>
-                <th scope="col" className="px-0 py-4 pr-6 text-[15px] font-semibold text-mk-muted">
+              <tr className="bg-sj-stone">
+                <th scope="col" className="px-6 py-4 text-sm font-semibold">
                   Information
                 </th>
-                <th scope="col" className="px-0 py-4 pr-6 text-[15px] font-semibold text-mk-muted">
+                <th scope="col" className="px-6 py-4 text-sm font-semibold">
                   Employers see it
                 </th>
               </tr>
             </thead>
             <tbody>
               {VISIBILITY.map(([info, seen]) => (
-                <tr key={info} className="border-t border-mk-line">
-                  <td className="py-4 pr-6 text-base font-semibold">{info}</td>
-                  <td className={`py-4 text-base ${seen === "Never" ? "font-bold text-mk-brand" : "text-mk-ink-2"}`}>{seen}</td>
+                <tr key={info} className="border-t border-sj-line">
+                  <td className="px-6 py-4 text-sm font-medium">{info}</td>
+                  <td className={`px-6 py-4 text-[15px] ${seen === "Never" ? "font-semibold text-sj-green" : "text-sj-muted"}`}>{seen}</td>
                 </tr>
               ))}
             </tbody>
@@ -194,7 +200,7 @@ export default function CareerCentersPage() {
       </Section>
 
       <Band tone="lav">
-        <SectionHead title="Live in two weeks." />
+        <SectionHead eyebrow="Getting started" title="Live in two weeks." />
         <Steps
           items={[
             { title: "Talk to us", text: "Tell us what you need." },
@@ -212,11 +218,15 @@ export default function CareerCentersPage() {
         ]}
       />
 
-      <div id="contact">
-        <CtaBand title="Put your students to work." lede="Setup is free. Live in two weeks.">
-          <PartnerButton onField />
-        </CtaBand>
-      </div>
+      <Band tone="lime" id="contact">
+        <div className="flex flex-wrap items-center justify-between gap-8">
+          <div className="flex max-w-[680px] flex-col gap-3.5">
+            <h2 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[48px]">Put your students to work.</h2>
+            <p className="m-0 text-[16px] text-[#27272A]">Setup is free. Live in two weeks.</p>
+          </div>
+          <PartnerButton />
+        </div>
+      </Band>
     </MarketingShell>
   )
 }

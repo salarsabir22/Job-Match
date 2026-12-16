@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { Linkedin, Quote } from "lucide-react"
-import { Band, CtaBand, H2, Section, h1Cls } from "@/components/site/blocks"
+import { Band, PillLink, Section } from "@/components/site/blocks"
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { SITE } from "@/components/site/site-links"
 
@@ -10,6 +10,10 @@ export const metadata: Metadata = {
   description: "Talent should get hired. Why we're building a fair way in for every student and graduate in Pakistan.",
   alternates: { canonical: "/our-story" },
 }
+
+const Em = ({ children, lime }: { children: React.ReactNode; lime?: boolean }) => (
+  <em className={lime ? "italic text-sj-lime" : "italic text-sj-violet"}>{children}</em>
+)
 
 const FOUNDERS = [
   {
@@ -30,62 +34,65 @@ const FOUNDERS = [
   },
 ]
 
-/** Principles on rules. Not numbered: they are not a sequence. */
-function Principles({ items }: { items: [string, string][] }) {
+function Numbered({ items }: { items: [string, string][] }) {
   return (
-    <ul className="m-0 grid list-none gap-x-10 gap-y-9 p-0" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
-      {items.map(([title, text]) => (
-        <li key={title} className="flex flex-col gap-2 border-t-2 border-[var(--tone-line)] pt-5">
+    <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
+      {items.map(([title, text], i) => (
+        <div key={title} className="flex flex-col gap-3 rounded-[22px] border border-sj-line bg-white p-7">
+          <span className="font-display text-sm font-bold text-sj-violet">{String(i + 1).padStart(2, "0")}</span>
           <span className="text-xl font-bold">{title}</span>
-          <span className="text-base leading-relaxed text-[var(--tone-muted)]">{text}</span>
-        </li>
+          <span className="text-sm leading-relaxed text-sj-muted">{text}</span>
+        </div>
       ))}
-    </ul>
+    </div>
   )
 }
+
+const H2 = ({ children }: { children: React.ReactNode }) => (
+  <h2 className="m-0 font-display text-[30px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[42px]">{children}</h2>
+)
 
 export default function OurStoryPage() {
   return (
     <MarketingShell active="team">
-      <section className="mk-on-light border-b border-mk-line">
-        <div className="mx-auto flex max-w-[1200px] flex-wrap items-end justify-between gap-x-14 gap-y-10 px-5 pb-16 pt-14 sm:px-8 sm:pt-24">
-          <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
-            <h1 className={`${h1Cls} sm:text-[72px]`}>Talent should get hired.</h1>
-            <p className="m-0 max-w-[48ch] text-xl leading-normal text-mk-ink-2">
-              Too many good people in Pakistan apply and never hear back. We’re building a fair way in for every student and graduate.
-            </p>
-          </div>
-          <div className="flex">
-            {FOUNDERS.map((f, i) => (
-              <Image
-                key={f.name}
-                src={f.photo}
-                alt={f.name}
-                width={200}
-                height={200}
-                priority
-                className="h-[130px] w-[130px] rounded-full border-[6px] border-mk-paper bg-mk-paper-2 object-cover sm:h-[180px] sm:w-[180px]"
-                style={{ marginLeft: i ? -30 : 0 }}
-              />
-            ))}
-          </div>
+      <Band tone="hero" first innerClassName="max-w-[900px] items-center gap-6 px-6 pb-12 pt-16 text-center sm:pt-24">
+        <span className="text-sm font-semibold text-sj-violet-deep">Our story</span>
+        <h1 className="m-0 font-display text-[42px] font-bold leading-none tracking-[-0.045em] sm:text-[66px]">
+          Talent should <Em>get hired.</Em>
+        </h1>
+        <p className="m-0 max-w-[640px] text-xl leading-normal text-sj-ink-2">
+          Too many good people in Pakistan apply and never hear back. We’re building a fair way in for every student and graduate.
+        </p>
+        <div className="flex pt-4">
+          {FOUNDERS.map((f, i) => (
+            <Image
+              key={f.name}
+              src={f.photo}
+              alt={f.name}
+              width={200}
+              height={200}
+              priority
+              className="h-[140px] w-[140px] rounded-full border-[6px] border-white shadow-[0_20px_40px_rgba(14,14,16,.12)] sm:h-[200px] sm:w-[200px]"
+              style={{ marginLeft: i ? -36 : 0 }}
+            />
+          ))}
         </div>
-      </section>
+      </Band>
 
       <section className="mx-auto max-w-[820px] px-6 pb-[72px] pt-14">
         <blockquote className="m-0 flex flex-col gap-[22px]">
-          <Quote className="h-10 w-10 text-mk-accent-2" aria-hidden />
-          <p className="mk-wide m-0 text-[22px] font-bold leading-[1.3] sm:text-[28px]">
+          <Quote className="h-10 w-10 text-sj-violet" aria-hidden />
+          <p className="m-0 font-display text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] sm:text-[28px]">
             “When I was looking for my first job, I sent my CV to every email I could find. Most never wrote back. The people who got
-            in usually knew someone. That isn’t fair.”
+            in usually knew someone. <Em>That isn’t fair.</Em>”
           </p>
-          <footer className="text-base text-mk-muted">Shozab Jawwad, CEO and Co-founder</footer>
+          <footer className="text-base text-sj-muted">Shozab Jawwad, CEO and Co-founder</footer>
         </blockquote>
       </section>
 
       <section className="mx-auto flex max-w-[820px] flex-col gap-[22px] px-6 pb-[72px]">
         <H2>
-          How it started.
+          How it <Em>started.</Em>
         </H2>
         {[
           "We kept hearing the same story from friends. Hundreds of applications, a few replies, and a lot of guessing. Jobs were shared in forwarded emails and WhatsApp groups. If you didn’t know someone, you were often left out.",
@@ -94,28 +101,28 @@ export default function OurStoryPage() {
           "Then we tested it with 20 candidates and 5 recruiters. Everyone loved it. Candidates liked always knowing where they stood. Recruiters liked that every applicant had picked their job.",
           "In 2027, we open SwypeJobs to everyone.",
         ].map((p) => (
-          <p key={p.slice(0, 20)} className="m-0 max-w-[66ch] text-lg leading-[1.7] text-mk-ink-2">
+          <p key={p.slice(0, 20)} className="m-0 text-lg leading-[1.7] text-sj-ink-2">
             {p}
           </p>
         ))}
       </section>
 
       <Band tone="violet">
-        <div className="flex max-w-[960px] flex-col gap-6">
-          <span className="text-[15px] font-semibold text-mk-accent">Our mission</span>
-          <p className="mk-wide m-0 text-[26px] font-extrabold leading-[1.12] sm:text-[40px]">
+        <div className="mx-auto flex max-w-[900px] flex-col gap-6 text-center">
+          <span className="text-sm font-semibold text-sj-lime">Our mission</span>
+          <p className="m-0 font-display text-[26px] font-bold leading-[1.15] tracking-[-0.03em] sm:text-[38px]">
             Give every early-career person in Pakistan a fair shot. Real jobs, clear details and an answer every time.{" "}
-            Nobody left on read.
+            <Em lime>Nobody left on read.</Em>
           </p>
-          <span className="text-base text-mk-on-brand-2">Shozab Jawwad and Salar Sabir, co-founders, Karachi</span>
+          <span className="text-sm text-[#E4DDFF]">Shozab Jawwad and Salar Sabir · Co-founders, SwypeJobs · Karachi</span>
         </div>
       </Band>
 
       <Section className="pt-24">
         <H2>
-          Three things we don’t compromise on.
+          Three things we <Em>don’t compromise on.</Em>
         </H2>
-        <Principles
+        <Numbered
           items={[
             ["Student data first", "We never sell it. Students decide what employers see, and universities own their data."],
             ["Real jobs only", "Every employer is checked. No fake posts, no fees for applying."],
@@ -126,21 +133,21 @@ export default function OurStoryPage() {
 
       <Section>
         <H2>
-          The people behind it.
+          The people <Em>behind it.</Em>
         </H2>
-        <div className="grid gap-x-10 gap-y-10" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))" }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))" }}>
           {FOUNDERS.map((f) => (
-            <div key={f.name} className="flex flex-wrap items-start gap-6 border-t-2 border-mk-ink pt-7">
-              <Image src={f.photo} alt={f.name} width={120} height={120} className="h-[120px] w-[120px] rounded-full bg-mk-paper-2 object-cover" />
+            <div key={f.name} className="flex flex-wrap items-start gap-6 rounded-[28px] border border-sj-line bg-white p-7">
+              <Image src={f.photo} alt={f.name} width={120} height={120} className="h-[120px] w-[120px] rounded-full" />
               <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2">
-                <span className="mk-wide text-2xl font-extrabold">{f.name}</span>
-                <span className="text-base font-semibold text-mk-ink-2">{f.role}</span>
-                <span className="max-w-[52ch] text-base leading-relaxed text-mk-muted">{f.bio}</span>
-                <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold">
-                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-mk-ink underline decoration-mk-line decoration-2 underline-offset-4 hover:decoration-mk-ink">
-                    <Linkedin className="h-4 w-4" aria-hidden /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
+                <span className="font-display text-2xl font-bold tracking-[-0.02em]">{f.name}</span>
+                <span className="text-sm font-semibold text-sj-violet-deep">{f.role}</span>
+                <span className="text-sm leading-relaxed text-sj-muted">{f.bio}</span>
+                <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
+                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sj-ink hover:text-sj-violet-deep">
+                    <Linkedin className="h-4 w-4" /> LinkedIn
                   </a>
-                  <a href={`mailto:${f.email}`} className="inline-flex min-h-8 items-center text-mk-ink-2 underline decoration-mk-line decoration-2 underline-offset-4 hover:decoration-mk-ink">
+                  <a href={`mailto:${f.email}`} className="text-sj-muted hover:text-sj-violet-deep">
                     {f.email}
                   </a>
                 </div>
@@ -152,9 +159,9 @@ export default function OurStoryPage() {
 
       <Band tone="lav">
         <H2>
-          How we think about it.
+          How we think <Em>about it.</Em>
         </H2>
-        <Principles
+        <Numbered
           items={[
             ["Built with career centers", "We design with the people who help students every day, not just for them."],
             ["Made for Pakistan", "Built around how hiring really works here: email, WhatsApp, campus fairs and all."],
@@ -166,37 +173,45 @@ export default function OurStoryPage() {
       <Section className="py-20">
         <div className="flex flex-col gap-3">
           <H2>
-            Where we’re going.
+            Where we’re <Em>going.</Em>
           </H2>
-          <p className="m-0 text-lg text-mk-muted">These are goals, not results. We’ll share real numbers as we reach them.</p>
+          <p className="m-0 text-lg text-sj-muted">These are goals, not results. We’ll share real numbers as we reach them.</p>
         </div>
-        <ol className="m-0 grid list-none gap-x-10 gap-y-9 p-0" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))" }}>
+        <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))" }}>
           {[
             ["2027", "Launch", "5,000", "candidates on SwypeJobs in our launch year."],
             ["2028", "", "15,000", "candidates, with more career centers joining."],
             ["By 2030", "", "50,000", "candidates across Pakistan."],
           ].map(([year, tag, big, text]) => (
-            <li key={year} className="flex flex-col gap-3 border-t-2 border-mk-ink pt-5">
+            <div key={year} className="flex flex-col gap-3 rounded-[28px] border border-sj-line bg-white p-8">
               <span className="flex items-center gap-2">
-                <span className="text-base font-bold">{year}</span>
-                {tag ? <span className="rounded-full bg-mk-accent px-2.5 py-0.5 text-sm font-bold">{tag}</span> : null}
+                <span className="text-sm font-semibold text-sj-muted">{year}</span>
+                {tag ? <span className="rounded-full bg-sj-lime px-2.5 py-0.5 text-xs font-bold">{tag}</span> : null}
               </span>
-              <span className="mk-wide text-[52px] font-extrabold leading-none">{big}</span>
-              <span className="text-base text-mk-muted">{text}</span>
-            </li>
+              <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{big}</span>
+              <span className="text-sm text-sj-muted">{text}</span>
+            </div>
           ))}
-        </ol>
+        </div>
       </Section>
 
-      <CtaBand
-        title="Be part of what’s next."
-        lede="We read every email ourselves. Say hello."
-        actions={[
-          { href: SITE.signup, label: "Sign up free" },
-          { href: "mailto:shozab@swypejobs.app", label: "Email Shozab" },
-          { href: "mailto:salar@swypejobs.app", label: "Email Salar" },
-        ]}
-      />
+      <Band tone="lime">
+        <div className="flex flex-wrap items-center justify-between gap-8">
+          <div className="flex max-w-[680px] flex-col gap-3.5">
+            <h2 className="m-0 font-display text-[34px] font-bold leading-none tracking-[-0.045em] sm:text-[48px]">Be part of what’s next.</h2>
+            <p className="m-0 text-[16px] text-[#27272A]">We read every email ourselves. Say hello.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <PillLink href={SITE.signup}>Sign up</PillLink>
+            <PillLink href="mailto:shozab@swypejobs.app" variant="outline-dark">
+              Email Shozab
+            </PillLink>
+            <PillLink href="mailto:salar@swypejobs.app" variant="outline-dark">
+              Email Salar
+            </PillLink>
+          </div>
+        </div>
+      </Band>
     </MarketingShell>
   )
 }

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 
 /**
- * swypejobs wordmark (Dec 2026 redesign): Inter Bold, tight tracking, blue dot (lime on the light tone, so it shows on violet).
+ * swypejobs wordmark (Dec 2026 redesign): Inter Bold, tight tracking, blue dot.
  * `size` is the font size in px (sidebar 22, site header 25, footer 29).
  */
 export function Logo({
@@ -24,7 +24,7 @@ export function Logo({
       )}
       style={{ fontSize: size }}
     >
-      swypejobs<b className={cn("font-bold", tone === "light" ? "text-[#D9F95D]" : "text-sj-dot")}>.</b>
+      swypejobs<b className="font-bold text-sj-dot">.</b>
     </span>
   )
 }

@@ -21,7 +21,7 @@ export default function IndividualsPage() {
         title="Your next hire is one post away."
         lede="Post for free. Meet people who chose your job."
         actions={
-          <PillLink href={SITE.employerSignup}>
+          <PillLink href={SITE.employerSignup} size="lg">
             Post a job free
           </PillLink>
         }
@@ -30,7 +30,7 @@ export default function IndividualsPage() {
             preview={<PostJobPreview />}
             topChip={
               <>
-                <span className="h-2.5 w-2.5 rounded-full bg-mk-brand" />
+                <span className="h-2.5 w-2.5 rounded-full bg-sj-green" />
                 Your job is live
               </>
             }
@@ -44,7 +44,7 @@ export default function IndividualsPage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead title="Built for people who hire on their own." />
+        <SectionHead eyebrow="Made for you" title="Built for people who hire on their own." />
         <IconGrid
           surface="line"
           min={300}
@@ -60,7 +60,7 @@ export default function IndividualsPage() {
       </Section>
 
       <Band tone="lav">
-        <SectionHead title="Post. Shortlist. Hire." />
+        <SectionHead eyebrow="How it works" title="Post. Shortlist. Hire." />
         <Steps
           items={[
             { title: "Post", text: "Role, city, team." },
@@ -71,7 +71,7 @@ export default function IndividualsPage() {
       </Band>
 
       <Section className="py-[88px]">
-        <SectionHead title="Start free." />
+        <SectionHead eyebrow="Plans" title="Start free." />
         <Plans
           plans={[
             {

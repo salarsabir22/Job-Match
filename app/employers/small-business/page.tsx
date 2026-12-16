@@ -4,7 +4,7 @@ import { Band, CtaBand, Dot, Faq, HeroVisual, IconGrid, PageHero, PillLink, Plan
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { PipelinePreview } from "@/components/site/previews"
 import { EmployerSubnav } from "@/components/site/SiteHeader"
-import { DEMO_EMAIL, SALES_EMAIL, SITE } from "@/components/site/site-links"
+import { DEMO_EMAIL, SITE } from "@/components/site/site-links"
 
 export const metadata: Metadata = {
   title: "For small and mid-size businesses — SwypeJobs",
@@ -22,10 +22,10 @@ export default function SmallBusinessPage() {
         lede="Every role, every teammate, one board."
         actions={
           <>
-            <PillLink href={SITE.employerSignup}>
+            <PillLink href={SITE.employerSignup} size="lg">
               Start free
             </PillLink>
-            <PillLink href={DEMO_EMAIL} variant="outline">
+            <PillLink href={DEMO_EMAIL} variant="outline" size="lg">
               Book a demo
             </PillLink>
           </>
@@ -36,8 +36,8 @@ export default function SmallBusinessPage() {
             topChip={
               <>
                 <span className="flex">
-                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-paper-2 text-[11px] font-bold text-mk-brand">SM</span>
-                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-mk-card bg-mk-brand text-[11px] font-bold text-mk-on-brand">UT</span>
+                  <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sj-lav text-[11px] font-bold text-sj-violet-deep">SM</span>
+                  <span className="-ml-2 inline-flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sj-ink text-[11px] font-bold text-white">UT</span>
                 </span>
                 2 teammates reviewing
               </>
@@ -53,7 +53,7 @@ export default function SmallBusinessPage() {
       />
 
       <Section className="pt-[104px]">
-        <SectionHead title="One system for every hire." />
+        <SectionHead eyebrow="Built for growing teams" title="One system for every hire." />
         <IconGrid
           surface="line"
           min={300}
@@ -70,6 +70,7 @@ export default function SmallBusinessPage() {
 
       <Split
         reverse
+        eyebrow="Decide together"
         title="One board. No spreadsheets."
         lede="Everyone sees the same thing."
         items={["Ratings and notes", "Mention a teammate", "Full history"]}
@@ -81,7 +82,7 @@ export default function SmallBusinessPage() {
       />
 
       <Band tone="lav">
-        <SectionHead title="Simple plans." />
+        <SectionHead eyebrow="Plans" title="Simple plans." />
         <Plans
           plans={[
             {
@@ -104,7 +105,7 @@ export default function SmallBusinessPage() {
               price: "Custom",
               note: "500+ people",
               items: ["Unlimited", "SSO and reports", "Dedicated support"],
-              cta: { href: SALES_EMAIL, label: "Talk to sales" },
+              cta: { href: SITE.enterprise, label: "Talk to sales" },
             },
           ]}
         />
