@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Linkedin, Quote } from "lucide-react"
-import { Band, PillLink, Section } from "@/components/site/blocks"
+import { Linkedin } from "lucide-react"
+import { Band, HeroTag, PillLink, Section } from "@/components/site/blocks"
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { SITE } from "@/components/site/site-links"
 
@@ -38,8 +38,8 @@ function Numbered({ items }: { items: [string, string][] }) {
   return (
     <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))" }}>
       {items.map(([title, text], i) => (
-        <div key={title} className="flex flex-col gap-3 rounded-[22px] border border-sj-line bg-white p-7">
-          <span className="font-display text-sm font-bold text-sj-violet">{String(i + 1).padStart(2, "0")}</span>
+        <div key={title} className="flex flex-col gap-3 rounded-[24px] border border-sj-line bg-white p-[30px]">
+          <span className="font-display text-[34px] font-bold leading-none tracking-[-0.04em] text-sj-violet">{String(i + 1).padStart(2, "0")}</span>
           <span className="text-xl font-bold">{title}</span>
           <span className="text-sm leading-relaxed text-sj-muted">{text}</span>
         </div>
@@ -56,7 +56,7 @@ export default function OurStoryPage() {
   return (
     <MarketingShell active="team">
       <Band tone="hero" first innerClassName="max-w-[900px] items-center gap-6 px-6 pb-12 pt-16 text-center sm:pt-24">
-        <span className="text-sm font-semibold text-sj-violet-deep">Our story</span>
+        <HeroTag>Our story</HeroTag>
         <h1 className="m-0 font-display text-[42px] font-bold leading-none tracking-[-0.045em] sm:text-[66px]">
           Talent should <Em>get hired.</Em>
         </h1>
@@ -79,9 +79,11 @@ export default function OurStoryPage() {
         </div>
       </Band>
 
-      <section className="mx-auto max-w-[820px] px-6 pb-[72px] pt-14">
+      <section className="mx-auto max-w-[900px] px-6 pb-12 pt-16 sm:px-8 sm:pt-24">
         <blockquote className="m-0 flex flex-col gap-[22px]">
-          <Quote className="h-10 w-10 text-sj-violet" aria-hidden />
+          <svg width="44" height="34" viewBox="0 0 40 32" aria-hidden="true" className="fill-sj-lav-line">
+            <path d="M0 32V18C0 7 6 1 16 0l2 5c-6 2-9 6-9 11h8v16zm22 0V18c0-11 6-17 16-18l2 5c-6 2-9 6-9 11h8v16z" />
+          </svg>
           <p className="m-0 font-display text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] sm:text-[28px]">
             “When I was looking for my first job, I sent my CV to every email I could find. Most never wrote back. The people who got
             in usually knew someone. <Em>That isn’t fair.</Em>”
@@ -90,7 +92,7 @@ export default function OurStoryPage() {
         </blockquote>
       </section>
 
-      <section className="mx-auto flex max-w-[820px] flex-col gap-[22px] px-6 pb-[72px]">
+      <section className="mx-auto flex max-w-[820px] flex-col gap-[22px] px-6 pb-[72px] pt-6 sm:px-8">
         <H2>
           How it <Em>started.</Em>
         </H2>
@@ -138,16 +140,16 @@ export default function OurStoryPage() {
         <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(460px, 100%), 1fr))" }}>
           {FOUNDERS.map((f) => (
             <div key={f.name} className="flex flex-wrap items-start gap-6 rounded-[28px] border border-sj-line bg-white p-7">
-              <Image src={f.photo} alt={f.name} width={120} height={120} className="h-[120px] w-[120px] rounded-full" />
+              <Image src={f.photo} alt={f.name} width={150} height={150} className="h-[120px] w-[120px] shrink-0 rounded-full sm:h-[150px] sm:w-[150px]" />
               <div className="flex min-w-0 flex-[1_1_220px] flex-col gap-2">
                 <span className="font-display text-2xl font-bold tracking-[-0.02em]">{f.name}</span>
                 <span className="text-sm font-semibold text-sj-violet-deep">{f.role}</span>
                 <span className="text-sm leading-relaxed text-sj-muted">{f.bio}</span>
-                <div className="mt-2 flex flex-wrap gap-4 text-sm font-semibold">
-                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sj-ink hover:text-sj-violet-deep">
+                <div className="mt-2 flex flex-wrap gap-2 text-[13px] font-semibold">
+                  <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-sj-ink px-4 text-white hover:bg-[#27272A] hover:text-white sm:h-9 sm:px-3">
                     <Linkedin className="h-4 w-4" /> LinkedIn
                   </a>
-                  <a href={`mailto:${f.email}`} className="text-sj-muted hover:text-sj-violet-deep">
+                  <a href={`mailto:${f.email}`} className="inline-flex h-11 items-center rounded-full border border-sj-line-2 px-4 text-sj-ink hover:border-sj-ink sm:h-9 sm:px-3">
                     {f.email}
                   </a>
                 </div>
@@ -183,13 +185,16 @@ export default function OurStoryPage() {
             ["2028", "", "15,000", "candidates, with more career centers joining."],
             ["By 2030", "", "50,000", "candidates across Pakistan."],
           ].map(([year, tag, big, text]) => (
-            <div key={year} className="flex flex-col gap-3 rounded-[28px] border border-sj-line bg-white p-8">
+            <div
+              key={year}
+              className={`flex flex-col gap-2.5 rounded-[24px] border p-7 ${tag ? "border-sj-ink bg-sj-ink text-white" : "border-sj-line bg-white"}`}
+            >
               <span className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-sj-muted">{year}</span>
-                {tag ? <span className="rounded-full bg-sj-lime px-2.5 py-0.5 text-xs font-bold">{tag}</span> : null}
+                <span className={`text-sm font-bold ${tag ? "text-sj-lime" : "text-sj-violet-deep"}`}>{year}</span>
+                {tag ? <span className="rounded-full bg-sj-lime px-2.5 py-0.5 text-xs font-bold text-sj-ink">{tag}</span> : null}
               </span>
-              <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{big}</span>
-              <span className="text-sm text-sj-muted">{text}</span>
+              <span className="font-display text-[40px] font-bold leading-none tracking-[-0.04em]">{big}</span>
+              <span className={`text-sm ${tag ? "text-[#C4C4CC]" : "text-sj-muted"}`}>{text}</span>
             </div>
           ))}
         </div>

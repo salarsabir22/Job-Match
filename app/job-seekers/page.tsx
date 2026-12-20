@@ -24,7 +24,7 @@ export default function JobSeekersPage() {
             <PillLink href={SITE.signup} size="lg">
               Create your profile
             </PillLink>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex w-full flex-wrap gap-2">
               {KINDS.map((k) => (
                 <span key={k} className="rounded-full border border-sj-line bg-white px-3.5 py-1.5 text-sm font-medium text-sj-ink-2">
                   {k}
@@ -64,7 +64,7 @@ export default function JobSeekersPage() {
         lede="Every application, live."
         items={["Live status updates", "Interview reminders", "Similar jobs if one closes"]}
         visual={
-          <PreviewPanel tint="peach">
+          <PreviewPanel tint="lime">
             <ApplicationsPreview />
           </PreviewPanel>
         }
@@ -76,7 +76,7 @@ export default function JobSeekersPage() {
         lede="Recruiters answer live every Thursday."
         items={["Groups by topic and city", "Real recruiters", "Safe and moderated"]}
         visual={
-          <PreviewPanel tint="lav">
+          <PreviewPanel tint="peach">
             <CommunityPreview />
           </PreviewPanel>
         }
@@ -87,7 +87,7 @@ export default function JobSeekersPage() {
         lede="Book your spot in one tap."
         items={["Online and in person", "From us and your school", "Never pay to apply"]}
         visual={
-          <PreviewPanel tint="mint">
+          <PreviewPanel tint="sky">
             <EventsPreview />
           </PreviewPanel>
         }
@@ -102,7 +102,7 @@ export default function JobSeekersPage() {
             ["Diploma or self-taught", "Skills over degrees."],
             ["Switching careers", "A fresh start."],
           ].map(([t, d]) => (
-            <div key={t} className="flex flex-col gap-2 rounded-[22px] border border-sj-line bg-white p-7">
+            <div key={t} className="flex flex-col gap-2 rounded-[20px] border border-sj-line bg-white p-[22px]">
               <span className="text-xl font-bold">{t}</span>
               <span className="text-sm text-sj-muted">{d}</span>
             </div>

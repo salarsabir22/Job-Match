@@ -88,7 +88,7 @@ export function HomeLanding() {
         </div>
         <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(480px, 100%), 1fr))" }}>
           {PLATFORM.map((p) => (
-            <div key={p.title} className="flex flex-col overflow-hidden rounded-[32px] bg-white shadow-[0_1px_0_rgba(14,14,16,.04)]">
+            <div key={p.title} className="flex flex-col overflow-hidden rounded-[32px] border border-sj-line bg-white shadow-[0_1px_0_rgba(14,14,16,.04)]">
               <div className="flex flex-col gap-2 px-8 pt-8">
                 <span className="font-display text-[26px] font-bold tracking-[-0.03em]">{p.title}</span>
                 <span className="text-[14px] text-sj-muted">{p.text}</span>

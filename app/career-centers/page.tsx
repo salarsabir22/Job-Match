@@ -14,7 +14,7 @@ import {
   Users,
 } from "lucide-react"
 import { BriefingRequest } from "@/components/waitlist/BriefingRequest"
-import { Band, Dot, Faq, FloatChip, H2, IconGrid, PillLink, PreviewPanel, Section, SectionHead, Split, Steps } from "@/components/site/blocks"
+import { Band, Dot, Faq, FloatChip, H2, HeroTag, IconGrid, PillLink, PreviewPanel, Section, SectionHead, Split, Steps } from "@/components/site/blocks"
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { CdcTodayPreview, ReportsPreview, ReviewPreview } from "@/components/site/previews"
 import { SITE } from "@/components/site/site-links"
@@ -45,6 +45,9 @@ const TODAY = [
   { tag: "Google Form", title: "CV collection for career fair", text: "No idea who got hired after." },
 ]
 
+/** Slight tilt per card, so the pile looks messy on purpose. */
+const TILT = [-1.5, 1, -0.6, 1.4]
+
 const VISIBILITY: [string, string][] = [
   ["Profile and CV", "After they apply"],
   ["Phone number", "Only if they share it"],
@@ -58,7 +61,7 @@ export default function CareerCentersPage() {
     <MarketingShell active="centers">
       <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 pb-10 pt-14 sm:pt-[104px]">
         <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-          <span className="text-sm font-semibold text-sj-violet-deep">For career centers</span>
+          <HeroTag>For career centers</HeroTag>
           <h1 className="m-0 font-display text-[38px] font-bold leading-none tracking-[-0.045em] sm:text-[56px]">Get every student hired.</h1>
           <p className="m-0 max-w-[540px] text-xl leading-normal text-sj-ink-2">
             One app for jobs, events, advising and reports. Your students&apos; data is our top priority.
@@ -75,7 +78,7 @@ export default function CareerCentersPage() {
             <Dot />
             Job approved
           </FloatChip>
-          <PreviewPanel tint="glass" className="bg-white/50 p-0 sm:p-0">
+          <PreviewPanel tint="glass" className="bg-white">
             <CdcTodayPreview />
           </PreviewPanel>
           <FloatChip className="-bottom-1 right-0 sm:-right-4" icon={<ShieldCheck className="h-5 w-5 text-sj-violet" />}>
@@ -96,13 +99,17 @@ export default function CareerCentersPage() {
             Students miss deadlines. Employers never hear back. And the career center can&apos;t see what worked.
           </p>
         </div>
-        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-2.5">
-          {TODAY.map((t) => (
-            <div key={t.tag} className="flex items-start gap-4 rounded-[18px] border border-sj-line bg-white p-5">
-              <span className="w-[92px] shrink-0 rounded-full bg-sj-stone px-2.5 py-1 text-center text-xs font-semibold text-sj-ink-2">{t.tag}</span>
+        <div className="flex min-w-0 flex-[1_1_420px] flex-col gap-3 rounded-[28px] bg-sj-stone p-5 sm:p-7">
+          {TODAY.map((t, i) => (
+            <div
+              key={t.tag}
+              className="flex items-start gap-3 rounded-[14px] bg-white px-4 py-3.5 shadow-[0_10px_24px_-14px_rgba(14,14,16,.3)]"
+              style={{ transform: `rotate(${TILT[i]}deg)` }}
+            >
+              <span className="shrink-0 rounded-md bg-[#FFEDE3] px-2 py-[3px] text-[11px] font-bold text-sj-red">{t.tag}</span>
               <span className="flex min-w-0 flex-col gap-1">
-                <b className="truncate font-semibold">{t.title}</b>
-                <span className="text-sm text-sj-muted">{t.text}</span>
+                <b className="text-sm font-semibold break-words">{t.title}</b>
+                <span className="text-[13px] text-sj-muted">{t.text}</span>
               </span>
             </div>
           ))}
@@ -135,7 +142,7 @@ export default function CareerCentersPage() {
         lede="Risky listings flagged before they reach students."
         items={["Verified employers", "Unclear details flagged", "Reject with a reason"]}
         visual={
-          <PreviewPanel tint="peach">
+          <PreviewPanel tint="lime">
             <ReviewPreview />
           </PreviewPanel>
         }
@@ -147,7 +154,7 @@ export default function CareerCentersPage() {
         lede="Outcomes by programme, year and employer."
         items={["Small groups hidden", "Year on year", "Export in one click"]}
         visual={
-          <PreviewPanel tint="sky">
+          <PreviewPanel tint="peach">
             <ReportsPreview />
           </PreviewPanel>
         }
@@ -173,25 +180,25 @@ export default function CareerCentersPage() {
         </div>
       </Band>
 
-      <Section className="py-[88px]">
-        <SectionHead eyebrow="Clear rules" title="What employers see." />
-        <div className="overflow-hidden rounded-[22px] border border-sj-line bg-white">
+      <Section className="flex-row flex-wrap items-start gap-x-14 pt-[104px]">
+        <SectionHead eyebrow="Clear rules" title="What employers see." className="min-w-0 flex-[1_1_300px]" />
+        <div className="min-w-0 flex-[1.3_1_min(520px,100%)] overflow-hidden rounded-[20px] border border-sj-line bg-white">
           <table className="w-full border-collapse text-left">
             <thead>
-              <tr className="bg-sj-stone">
-                <th scope="col" className="px-6 py-4 text-sm font-semibold">
+              <tr className="bg-[#F8F8F6]">
+                <th scope="col" className="px-5 py-3.5 text-[13px] font-semibold text-sj-muted">
                   Information
                 </th>
-                <th scope="col" className="px-6 py-4 text-sm font-semibold">
+                <th scope="col" className="px-5 py-3.5 text-[13px] font-semibold text-sj-muted">
                   Employers see it
                 </th>
               </tr>
             </thead>
             <tbody>
               {VISIBILITY.map(([info, seen]) => (
-                <tr key={info} className="border-t border-sj-line">
-                  <td className="px-6 py-4 text-sm font-medium">{info}</td>
-                  <td className={`px-6 py-4 text-[15px] ${seen === "Never" ? "font-semibold text-sj-green" : "text-sj-muted"}`}>{seen}</td>
+                <tr key={info} className="border-t border-[#EEEEEB]">
+                  <td className="px-5 py-4 text-sm font-semibold">{info}</td>
+                  <td className="px-5 py-4 text-sm text-sj-ink-2">{seen}</td>
                 </tr>
               ))}
             </tbody>

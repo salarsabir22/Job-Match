@@ -797,6 +797,15 @@ body {
   36%, 46% { transform: translate(96px, 4px) rotate(7deg); }
   60%, 100% { transform: none; }
 }
+.sj-demo .sj-hand { animation: sj-demo-hand 5s ease infinite; }
+@keyframes sj-demo-hand {
+  0% { opacity: 0; transform: translate(60px, 70px); }
+  10% { opacity: 1; transform: none; }
+  16% { opacity: 1; transform: scale(.9); }
+  36%, 46% { opacity: 1; transform: translate(96px, 4px) scale(.9); }
+  55% { opacity: 1; transform: translate(96px, 4px); }
+  64%, 100% { opacity: 0; transform: translate(110px, 30px); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .sj-nudge, .sj-demo .sj-card { animation: none; }
+  .sj-nudge, .sj-demo .sj-card, .sj-demo .sj-hand { animation: none; }
 }

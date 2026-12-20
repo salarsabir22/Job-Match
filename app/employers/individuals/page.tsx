@@ -80,7 +80,6 @@ export default function IndividualsPage() {
               note: "For one person hiring now",
               items: ["Up to 3 jobs at a time", "Unlimited applicants", "Swipe and chat"],
               cta: { href: SITE.employerSignup, label: "Post a job free" },
-              featured: true,
             },
             {
               name: "Growing?",
@@ -88,6 +87,7 @@ export default function IndividualsPage() {
               note: "For many roles",
               items: ["More jobs", "Invite your team", "Hiring board"],
               cta: { href: SITE.smb, label: "See team plans" },
+              featured: true,
             },
           ]}
         />

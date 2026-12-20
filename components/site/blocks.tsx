@@ -58,6 +58,15 @@ export function Eyebrow({ children, tone = "violet" }: { children: React.ReactNo
   )
 }
 
+/** White pill label above a hero title. */
+export function HeroTag({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="inline-flex w-fit animate-in fade-in slide-in-from-bottom-3 rounded-full border border-sj-lav-line bg-white px-3 py-1.5 text-sm font-semibold text-sj-violet-deep duration-500">
+      {children}
+    </span>
+  )
+}
+
 export function H2({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <h2 className={cn("m-0 font-display text-[30px] font-bold leading-[1.04] tracking-[-0.04em] sm:text-[42px]", className)}>
@@ -152,14 +161,13 @@ export function Checklist({ items, tone = "violet" }: { items: string[]; tone?: 
   )
 }
 
-export type PreviewTint = "peach" | "lav" | "mint" | "sky" | "lime" | "glass"
+export type PreviewTint = "peach" | "lav" | "sky" | "lime" | "glass"
 
 const TINT: Record<PreviewTint, string> = {
   peach: "bg-[linear-gradient(160deg,#FFEDE3_0%,#FFF8F3_100%)]",
-  lav: "bg-[linear-gradient(160deg,#EFEAFF_0%,#FBFAFF_100%)]",
-  mint: "bg-[linear-gradient(160deg,#E3F5EC_0%,#F6FCF9_100%)]",
-  sky: "bg-[linear-gradient(160deg,#E6EEFF_0%,#F7F9FF_100%)]",
-  lime: "bg-[#F1FAD6]",
+  lav: "bg-[linear-gradient(160deg,#EFEAFF_0%,#F8F6FF_100%)]",
+  sky: "bg-[linear-gradient(160deg,#E6EEFF_0%,#F5F8FF_100%)]",
+  lime: "bg-[linear-gradient(160deg,#F1FAD6_0%,#FAFDF0_100%)]",
   glass: "bg-white/12",
 }
 
@@ -256,9 +264,9 @@ export function StatCards({ items }: { items: { big: string; title: string; text
       {items.map((s) => (
         <div
           key={s.title}
-          className="flex flex-col gap-2 rounded-[28px] border border-sj-line bg-white p-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
+          className="flex flex-col gap-2 rounded-[24px] border border-[#EEEEEB] bg-[#F8F8F6] p-7 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
         >
-          <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet">{s.big}</span>
+          <span className="font-display text-[48px] font-bold leading-none tracking-[-0.05em] text-sj-violet-deep">{s.big}</span>
           <span className="text-xl font-bold">{s.title}</span>
           <span className="text-sm text-sj-muted">{s.text}</span>
         </div>
@@ -269,10 +277,10 @@ export function StatCards({ items }: { items: { big: string; title: string; text
 
 export function Steps({ items }: { items: { title: string; text: string }[] }) {
   return (
-    <div className="grid gap-4" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
+    <div className="grid gap-7" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))" }}>
       {items.map((s, i) => (
-        <div key={s.title} className="flex flex-col gap-2.5 rounded-[22px] bg-white p-7">
-          <span className="text-[13px] font-semibold text-sj-violet-deep">Step {i + 1}</span>
+        <div key={s.title} className="flex flex-col gap-2.5">
+          <span className="text-[13px] font-bold text-sj-violet">Step {i + 1}</span>
           <span className="font-display text-[22px] font-bold tracking-[-0.03em]">{s.title}</span>
           <span className="text-sm text-sj-muted">{s.text}</span>
         </div>
@@ -297,13 +305,13 @@ export function Plans({ plans }: { plans: Plan[] }) {
         <div
           key={p.name}
           className={cn(
-            "flex flex-col gap-3 rounded-[28px] p-8",
-            p.featured ? "bg-sj-ink text-white" : "border border-sj-line bg-white"
+            "flex flex-col gap-3 rounded-[24px] border p-8",
+            p.featured ? "border-sj-violet bg-sj-violet text-white" : "border-sj-line bg-white"
           )}
         >
-          <span className={cn("text-sm font-semibold", p.featured ? "text-sj-lime" : "text-sj-violet-deep")}>{p.name}</span>
+          <span className={cn("text-base font-bold", p.featured ? "text-white" : "text-sj-ink")}>{p.name}</span>
           <span className="font-display text-[34px] font-bold leading-none tracking-[-0.04em]">{p.price}</span>
-          <span className={cn("text-sm", p.featured ? "text-white/70" : "text-sj-muted")}>{p.note}</span>
+          <span className={cn("text-sm", p.featured ? "text-[#E4DDFF]" : "text-sj-muted")}>{p.note}</span>
           <ul className="my-2 flex list-none flex-col gap-2.5 p-0">
             {p.items.map((item) => (
               <li key={item} className="flex gap-2.5 text-sm">
@@ -326,7 +334,7 @@ export function Plans({ plans }: { plans: Plan[] }) {
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <Band tone="sand">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
         <H2>Questions, answered.</H2>
         <div className="flex flex-col gap-2.5">
           {items.map((f) => (
@@ -387,7 +395,7 @@ export function FloatChip({
   return (
     <div
       className={cn(
-        "absolute z-10 flex items-center gap-2.5 rounded-2xl border border-white bg-white/95 px-3.5 py-2.5 text-sm font-semibold shadow-[0_14px_30px_-14px_rgba(14,14,16,.4)]",
+        "absolute z-10 flex items-center gap-2.5 rounded-2xl border border-sj-line bg-white px-3.5 py-2.5 text-sm font-semibold shadow-[0_18px_40px_rgba(14,14,16,.14)]",
         className
       )}
     >
@@ -416,7 +424,7 @@ export function PageHero({
   return (
     <Band tone="hero" first innerClassName="flex-row flex-wrap items-center gap-14 py-14 sm:py-16">
       <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6">
-        <span className="animate-in fade-in slide-in-from-bottom-3 text-sm font-semibold text-sj-violet-deep duration-500">{eyebrow}</span>
+        <HeroTag>{eyebrow}</HeroTag>
         <h1 className="m-0 animate-in fade-in slide-in-from-bottom-3 font-display text-[38px] font-bold leading-none tracking-[-0.045em] duration-500 sm:text-[56px]">
           {title}
         </h1>
@@ -444,7 +452,7 @@ export function HeroVisual({
   return (
     <div className="relative px-2 py-8">
       {topChip ? <FloatChip className="-top-1 left-0 sm:-left-4">{topChip}</FloatChip> : null}
-      <PreviewPanel tint="glass" className="bg-white/50 p-0 sm:p-0">
+      <PreviewPanel tint="glass" className="bg-white">
         {preview}
       </PreviewPanel>
       {bottomChip ? <FloatChip className="-bottom-1 right-0 sm:-right-4">{bottomChip}</FloatChip> : null}

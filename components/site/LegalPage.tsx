@@ -21,11 +21,11 @@ export function LegalPage({
 }) {
   return (
     <MarketingShell>
-      <section className="border-b border-[#EEEEEB] bg-sj-page">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 px-5 pb-14 pt-16 sm:px-8 sm:pt-20">
+      <section className="border-b border-[#EEEEEB] bg-[#F8F8F6]">
+        <div className="mx-auto flex max-w-[1040px] flex-col gap-4 px-5 pb-14 pt-14 sm:px-8 sm:pt-[72px]">
           <span className="text-sm font-semibold text-sj-violet-deep">Legal</span>
           <h1 className="m-0 font-display text-[38px] font-bold leading-none tracking-[-0.045em] sm:text-[52px]">{title}</h1>
-          <p className="m-0 max-w-[720px] text-lg leading-relaxed text-sj-ink-2">{intro}</p>
+          <p className="m-0 max-w-[680px] text-lg leading-relaxed text-sj-ink-2">{intro}</p>
           <div className="flex flex-wrap items-center gap-2.5 text-sm text-sj-muted">
             <span>Last updated {updated}</span>
             <span aria-hidden>·</span>
@@ -35,7 +35,7 @@ export function LegalPage({
           </div>
         </div>
       </section>
-      <div className="mx-auto flex max-w-[1240px] items-start gap-14 px-5 py-14 sm:px-8">
+      <div className="mx-auto flex max-w-[1040px] items-start gap-14 px-5 pb-20 pt-14 sm:px-8 sm:pb-[104px]">
         <nav
           aria-label="On this page"
           className="sticky top-6 hidden w-[240px] shrink-0 flex-col border-l-2 border-[#EEEEEB] pl-4 lg:flex"
@@ -47,7 +47,7 @@ export function LegalPage({
             </a>
           ))}
         </nav>
-        <article className="flex min-w-0 max-w-[760px] flex-1 flex-col gap-10">
+        <article className="flex min-w-0 flex-1 flex-col gap-9">
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="flex scroll-mt-6 flex-col gap-3.5 pt-2">
               <h2 className="m-0 font-display text-[22px] font-bold tracking-[-0.02em]">
@@ -60,7 +60,7 @@ export function LegalPage({
               ))}
             </section>
           ))}
-          <div className="flex flex-col gap-1.5 rounded-[22px] bg-sj-lav p-7">
+          <div className="flex flex-col gap-1.5 rounded-[20px] border border-sj-line bg-[#F8F8F6] p-[26px]">
             <span className="text-lg font-bold">Questions?</span>
             <span className="text-sm text-sj-ink-2">
               {contact.label}{" "}

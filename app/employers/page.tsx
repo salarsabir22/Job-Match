@@ -65,9 +65,9 @@ export default function EmployersPage() {
             <Link
               key={href}
               href={href}
-              className="group flex flex-col gap-2.5 rounded-[28px] border border-sj-line bg-white p-8 text-sj-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:text-sj-ink hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
+              className="group flex flex-col gap-2.5 rounded-[24px] border border-sj-line bg-white p-[30px] text-sj-ink transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:text-sj-ink hover:shadow-[0_18px_40px_rgba(14,14,16,.08)]"
             >
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-sj-lav">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-sj-lav-2">
                 <Icon className="h-[26px] w-[26px] text-sj-violet" strokeWidth={1.8} />
               </span>
               <span className="mt-2 text-[13px] font-semibold text-sj-muted">{kicker}</span>
@@ -87,7 +87,7 @@ export default function EmployersPage() {
         lede="Role, city and team. Add pay if you like."
         items={["Free to post", "Ready-made templates", "Optional pay range, with a guide"]}
         visual={
-          <PreviewPanel tint="peach">
+          <PreviewPanel tint="lime">
             <PostJobPreview />
           </PreviewPanel>
         }
@@ -99,7 +99,7 @@ export default function EmployersPage() {
         lede="Every applicant arrives fully profiled."
         items={["Right to shortlist, left to pass", "Smart filters", "Polite replies sent for you"]}
         visual={
-          <PreviewPanel tint="lav">
+          <PreviewPanel tint="peach">
             <CandidatesPreview />
           </PreviewPanel>
         }
@@ -110,7 +110,7 @@ export default function EmployersPage() {
         lede="Every candidate. Every stage. One board."
         items={["Drag and drop stages", "Team notes", "Book interviews in chat"]}
         visual={
-          <PreviewPanel tint="mint">
+          <PreviewPanel tint="sky">
             <PipelinePreview />
           </PreviewPanel>
         }

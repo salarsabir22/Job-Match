@@ -71,7 +71,7 @@ export default function EnterprisePage() {
         lede="Every school. One pipeline."
         items={["Move cohorts together", "Assessment stages", "Offer tracking"]}
         visual={
-          <PreviewPanel tint="peach">
+          <PreviewPanel tint="lav">
             <PipelinePreview />
           </PreviewPanel>
         }
@@ -83,7 +83,7 @@ export default function EnterprisePage() {
         lede="Schools approve and share your jobs."
         items={["Approved badge", "Event sign-ups to pipeline", "Beyond the big cities"]}
         visual={
-          <PreviewPanel tint="lav">
+          <PreviewPanel tint="lime">
             <EventsPreview />
           </PreviewPanel>
         }

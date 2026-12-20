@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Check, X } from "lucide-react"
+import { Check, Pointer, X } from "lucide-react"
 import { Logo } from "@/components/brand/Logo"
 
 const JOBS = [
@@ -191,6 +191,13 @@ export function SwipeDemo() {
             <b>Application sent</b>
             <span className="block text-sj-muted">{chip ?? ""}</span>
           </span>
+        </div>
+        {/* Pointing hand that shows the swipe until the visitor takes over */}
+        <div
+          aria-hidden
+          className="sj-hand pointer-events-none absolute left-[calc(50%-21px)] top-[230px] z-[8] h-16 w-16 opacity-0 [filter:drop-shadow(0_8px_10px_rgba(14,14,16,.3))]"
+        >
+          <Pointer className="h-16 w-16 fill-white text-sj-ink" strokeWidth={1.4} />
         </div>
       </div>
       <p className="m-0 flex items-center gap-2.5 text-sm text-sj-muted">
