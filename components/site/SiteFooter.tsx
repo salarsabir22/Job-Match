@@ -4,7 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { Logo } from "@/components/brand/Logo"
 import { openCookieSettings } from "@/components/site/CookieBanner"
-import { PARTNER_EMAIL, SITE } from "@/components/site/site-links"
+import { CONTACT_ADDRESS, PARTNER_EMAIL, SITE, emailLink } from "@/components/site/site-links"
 
 const fl = "text-sm text-sj-muted hover:text-sj-violet-deep"
 
@@ -24,6 +24,7 @@ const COLUMNS = [
       { href: SITE.individuals, label: "Individuals" },
       { href: SITE.smb, label: "Small and mid-size" },
       { href: SITE.enterprise, label: "Enterprise" },
+      { href: SITE.pricing, label: "Pricing" },
     ],
   },
   {
@@ -106,7 +107,12 @@ export function SiteFooter() {
               <div key={col.title} className="flex min-w-[160px] flex-col gap-2.5">
                 <span className="text-[13px] font-bold">{col.title}</span>
                 {col.links.map((l) => (
-                  <Link key={l.label} className={fl} href={l.href}>
+                  <Link
+                    key={l.label}
+                    className={fl}
+                    href={l.href}
+                    {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
                     {l.label}
                   </Link>
                 ))}
@@ -131,8 +137,8 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap justify-between gap-3 border-t border-sj-lav-line pt-6 text-sm text-sj-muted">
           <span>© {new Date().getFullYear()} SwypeJobs. Made in Karachi.</span>
-          <a className={fl} href="mailto:hello@swypejobs.app">
-            hello@swypejobs.app
+          <a className={fl} href={emailLink()} target="_blank" rel="noopener noreferrer">
+            {CONTACT_ADDRESS}
           </a>
         </div>
       </div>

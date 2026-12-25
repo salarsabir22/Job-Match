@@ -1,3 +1,4 @@
+import { emailLink } from "@/components/site/site-links"
 import Link from "next/link"
 
 export default async function WaitlistSuccessPage({
@@ -19,7 +20,7 @@ export default async function WaitlistSuccessPage({
             swypejobs<span className="opacity-50">.</span>
           </Link>
           <a
-            href="mailto:hello@swypejobs.app"
+            href={emailLink()} target="_blank" rel="noopener noreferrer"
             className="text-[13px] font-medium text-white/40 hover:text-white/80 transition-colors duration-300"
           >
             Contact
@@ -58,7 +59,7 @@ export default async function WaitlistSuccessPage({
           swypejobs<span className="opacity-50">.</span>
         </Link>
         <a
-          href="mailto:hello@swypejobs.app"
+          href={emailLink()} target="_blank" rel="noopener noreferrer"
           className="text-[13px] font-medium text-white/40 hover:text-white/80 transition-colors duration-300"
         >
           Contact

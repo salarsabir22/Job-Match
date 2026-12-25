@@ -10,15 +10,29 @@ export const SITE = {
   story: "/our-story",
   privacy: "/privacy",
   terms: "/terms",
+  pricing: "/pricing",
   login: "/login",
   signup: "/signup",
   employerSignup: "/signup",
-  community: "/signup",
+  // The community is behind sign-in (DEV-84).
+  community: "/login",
 } as const
 
-export const SALES_EMAIL = "mailto:hello@swypejobs.app?subject=Talk%20to%20sales"
-export const DEMO_EMAIL = "mailto:hello@swypejobs.app?subject=Book%20a%20demo"
-export const PARTNER_EMAIL = "mailto:hello@swypejobs.app?subject=Career%20center%20partnership"
+export const CONTACT_ADDRESS = "hello@swypejobs.app"
+
+/**
+ * Opens a new message in Gmail. A mailto: link opens a blank page on computers without a
+ * mail app (DEV-86, 87, 88).
+ */
+export function emailLink(to: string = CONTACT_ADDRESS, subject?: string) {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to })
+  if (subject) params.set("su", subject)
+  return `https://mail.google.com/mail/?${params}`
+}
+
+export const SALES_EMAIL = emailLink(CONTACT_ADDRESS, "Talk to sales")
+export const DEMO_EMAIL = emailLink(CONTACT_ADDRESS, "Book a demo")
+export const PARTNER_EMAIL = emailLink(CONTACT_ADDRESS, "Career center partnership")
 
 export const EMPLOYER_SOLUTIONS = [
   { href: SITE.employers, label: "How hiring works", short: "Overview", blurb: "Post free, swipe back, hire" },

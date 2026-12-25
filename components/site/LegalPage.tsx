@@ -1,7 +1,13 @@
 import Link from "next/link"
 import { MarketingShell } from "@/components/site/MarketingShell"
+import { CONTACT_ADDRESS, emailLink } from "@/components/site/site-links"
 
 export type LegalSection = { id: string; heading: string; paragraphs: string[] }
+
+/** The Terms already number their headings; only add a number where there is none (DEV-83). */
+function numbered(heading: string, index: number) {
+  return /^\d+\.\s/.test(heading) ? heading : `${index + 1}. ${heading}`
+}
 
 /** Privacy and Terms layout: hero, sticky "On this page" index, numbered sections. */
 export function LegalPage({
@@ -43,7 +49,7 @@ export function LegalPage({
           <span className="pb-2 text-[13px] font-bold">On this page</span>
           {sections.map((s, i) => (
             <a key={s.id} href={`#${s.id}`} className="py-1.5 text-sm text-sj-muted hover:text-sj-ink">
-              {i + 1}. {s.heading}
+              {numbered(s.heading, i)}
             </a>
           ))}
         </nav>
@@ -51,7 +57,7 @@ export function LegalPage({
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} className="flex scroll-mt-6 flex-col gap-3.5 pt-2">
               <h2 className="m-0 font-display text-[22px] font-bold tracking-[-0.02em]">
-                {i + 1}. {s.heading}
+                {numbered(s.heading, i)}
               </h2>
               {s.paragraphs.map((p, j) => (
                 <p key={j} className="m-0 text-base leading-[1.7] text-sj-ink-2">
@@ -64,12 +70,12 @@ export function LegalPage({
             <span className="text-lg font-bold">Questions?</span>
             <span className="text-sm text-sj-ink-2">
               {contact.label}{" "}
-              <a href={`mailto:${contact.email}`} className="font-semibold text-sj-violet-deep">
+              <a href={emailLink(contact.email)} target="_blank" rel="noopener noreferrer" className="font-semibold text-sj-violet-deep">
                 {contact.email}
               </a>
               . Support:{" "}
-              <a href="mailto:hello@swypejobs.app" className="font-semibold text-sj-violet-deep">
-                hello@swypejobs.app
+              <a href={emailLink()} target="_blank" rel="noopener noreferrer" className="font-semibold text-sj-violet-deep">
+                {CONTACT_ADDRESS}
               </a>
               .
             </span>

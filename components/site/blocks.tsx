@@ -130,7 +130,7 @@ export function PillLink({
   )
   if (href.startsWith("mailto:") || href.startsWith("http") || href.startsWith("#")) {
     return (
-      <a href={href} className={cls}>
+      <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
       </a>
     )
@@ -418,7 +418,7 @@ export function PageHero({
   title: React.ReactNode
   lede: string
   actions: React.ReactNode
-  visual: React.ReactNode
+  visual?: React.ReactNode
   extra?: React.ReactNode
 }) {
   return (

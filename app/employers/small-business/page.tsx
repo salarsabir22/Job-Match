@@ -4,6 +4,7 @@ import { Band, CtaBand, Dot, Faq, HeroVisual, IconGrid, PageHero, PillLink, Plan
 import { MarketingShell } from "@/components/site/MarketingShell"
 import { PipelinePreview } from "@/components/site/previews"
 import { EmployerSubnav } from "@/components/site/SiteHeader"
+import { EMPLOYER_PLANS } from "@/components/site/plans"
 import { DEMO_EMAIL, SITE } from "@/components/site/site-links"
 
 export const metadata: Metadata = {
@@ -83,32 +84,7 @@ export default function SmallBusinessPage() {
 
       <Band tone="lav">
         <SectionHead eyebrow="Plans" title="Simple plans." />
-        <Plans
-          plans={[
-            {
-              name: "Starter",
-              price: "Free",
-              note: "To try it",
-              items: ["3 jobs", "1 seat", "Swipe and chat"],
-              cta: { href: SITE.employerSignup, label: "Start free" },
-            },
-            {
-              name: "Team",
-              price: "Rs 5,499 / mo",
-              note: "For growing teams",
-              items: ["25 jobs", "10 seats", "Board, notes, campus reach"],
-              cta: { href: SITE.employerSignup, label: "Start free trial" },
-              featured: true,
-            },
-            {
-              name: "Enterprise",
-              price: "Custom",
-              note: "500+ people",
-              items: ["Unlimited", "SSO and reports", "Dedicated support"],
-              cta: { href: SITE.enterprise, label: "Talk to sales" },
-            },
-          ]}
-        />
+        <Plans plans={EMPLOYER_PLANS} />
       </Band>
 
       <Faq

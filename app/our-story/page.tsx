@@ -3,7 +3,7 @@ import Image from "next/image"
 import { Linkedin } from "lucide-react"
 import { Band, HeroTag, PillLink, Section } from "@/components/site/blocks"
 import { MarketingShell } from "@/components/site/MarketingShell"
-import { SITE } from "@/components/site/site-links"
+import { SITE, emailLink } from "@/components/site/site-links"
 
 export const metadata: Metadata = {
   title: "Our story — SwypeJobs",
@@ -149,7 +149,7 @@ export default function OurStoryPage() {
                   <a href={f.linkedin} target="_blank" rel="noreferrer" className="inline-flex h-11 items-center gap-1.5 rounded-full bg-sj-ink px-4 text-white hover:bg-[#27272A] hover:text-white sm:h-9 sm:px-3">
                     <Linkedin className="h-4 w-4" /> LinkedIn
                   </a>
-                  <a href={`mailto:${f.email}`} className="inline-flex h-11 items-center rounded-full border border-sj-line-2 px-4 text-sj-ink hover:border-sj-ink sm:h-9 sm:px-3">
+                  <a href={emailLink(f.email)} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center rounded-full border border-sj-line-2 px-4 text-sj-ink hover:border-sj-ink sm:h-9 sm:px-3">
                     {f.email}
                   </a>
                 </div>
@@ -208,10 +208,10 @@ export default function OurStoryPage() {
           </div>
           <div className="flex flex-wrap gap-3">
             <PillLink href={SITE.signup}>Sign up</PillLink>
-            <PillLink href="mailto:shozab@swypejobs.app" variant="outline-dark">
+            <PillLink href={emailLink("shozab@swypejobs.app")} variant="outline-dark">
               Email Shozab
             </PillLink>
-            <PillLink href="mailto:salar@swypejobs.app" variant="outline-dark">
+            <PillLink href={emailLink("salar@swypejobs.app")} variant="outline-dark">
               Email Salar
             </PillLink>
           </div>

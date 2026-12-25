@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_ORIGIN}/employers/small-business`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_ORIGIN}/employers/enterprise`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_ORIGIN}/career-centers`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_ORIGIN}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_ORIGIN}/our-story`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_ORIGIN}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_ORIGIN}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },

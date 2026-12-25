@@ -7,7 +7,7 @@ import { Logo } from "@/components/brand/Logo"
 import { EMPLOYER_SOLUTIONS, SITE } from "@/components/site/site-links"
 import { cn } from "@/lib/utils"
 
-export type SiteSection = "home" | "seekers" | "employers" | "centers" | "team" | ""
+export type SiteSection = "home" | "seekers" | "employers" | "centers" | "team" | "pricing" | ""
 
 const linkCls = "px-1 py-2 text-sm font-medium transition-colors hover:text-sj-ink"
 
@@ -78,6 +78,9 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
           <Link className={cn(linkCls, tone("centers"))} href={SITE.centers}>
             Career centers
           </Link>
+          <Link className={cn(linkCls, tone("pricing"))} href={SITE.pricing}>
+            Pricing
+          </Link>
           <Link className={cn(linkCls, tone("team"))} href={SITE.story}>
             Our story
           </Link>
@@ -116,6 +119,9 @@ export function SiteHeader({ active = "" }: { active?: SiteSection }) {
           ))}
           <Link className="rounded-xl px-3 py-3 font-semibold hover:bg-sj-stone" href={SITE.centers}>
             Career centers
+          </Link>
+          <Link className="rounded-xl px-3 py-3 font-semibold hover:bg-sj-stone" href={SITE.pricing}>
+            Pricing
           </Link>
           <Link className="rounded-xl px-3 py-3 font-semibold hover:bg-sj-stone" href={SITE.story}>
             Our story

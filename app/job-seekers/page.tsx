@@ -112,9 +112,9 @@ export default function JobSeekersPage() {
 
       <Faq
         items={[
-          { q: "Do I need to be at university?", a: "No. Anyone starting out can join." },
-          { q: "Who sees my profile?", a: "Only employers you apply to." },
-          { q: "Does it cost anything?", a: "Never." },
+          { q: "Do I need to be at university?", a: "No. Anyone starting out can join, with or without a university." },
+          { q: "Who sees my profile?", a: "Employers you apply to, and your career center if your university has one. You can also let anyone with the link see a public version. Change this any time in Settings." },
+          { q: "Does it cost anything?", a: "No. It is always free for job seekers." },
         ]}
       />
       <CtaBand title="Your first job is waiting." lede="Free, always." actions={[{ href: SITE.signup, label: "Create your profile" }]} />
