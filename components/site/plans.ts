@@ -7,14 +7,14 @@ export const EMPLOYER_PLANS: Plan[] = [
     name: "Free",
     price: "Free",
     note: "For one recruiter",
-    items: ["3 open jobs", "1 seat", "Swipe and chat"],
+    items: ["3 open jobs", "1 recruiter seat", "Applicants from partner campuses", "Pipeline, chat and interviews"],
     cta: { href: SITE.employerSignup, label: "Start free" },
   },
   {
     name: "Pro",
     price: "Rs 5,499 / mo",
     note: "For growing teams",
-    items: ["3 open jobs", "Up to 5 seats", "AI hiring assistant"],
+    items: ["Everything in Free", "Up to 5 recruiter seats", "AI hiring assistant"],
     cta: { href: SITE.employerSignup, label: "Get Pro" },
     featured: true,
   },
@@ -22,7 +22,36 @@ export const EMPLOYER_PLANS: Plan[] = [
     name: "Enterprise",
     price: "Custom",
     note: "500+ people",
-    items: ["More jobs and seats", "SSO and reports", "Dedicated support"],
+    items: ["Everything in Pro", "More jobs and seats", "SSO and reports", "Dedicated support"],
     cta: { href: SALES_EMAIL, label: "Talk to sales" },
   },
 ]
+
+/** Row by row, what each plan includes. Order of values: Free, Pro, Enterprise. Keep in step with the app's lib/plans.ts. */
+export const PLAN_COMPARISON: { group: string; rows: { label: string; values: [Included, Included, Included] }[] }[] = [
+  {
+    group: "Jobs and team",
+    rows: [
+      { label: "Open jobs at a time", values: ["3", "3", "Custom"] },
+      { label: "Recruiter seats", values: ["1", "Up to 5", "Custom"] },
+      { label: "Verified company page", values: [true, true, true] },
+    ],
+  },
+  {
+    group: "Hiring",
+    rows: [
+      { label: "Applicants from partner campuses", values: [true, true, true] },
+      { label: "Pipeline, chat and interviews", values: [true, true, true] },
+      { label: "AI hiring assistant", values: [false, true, true] },
+    ],
+  },
+  {
+    group: "For large teams",
+    rows: [
+      { label: "Single sign-on", values: [false, false, true] },
+      { label: "Hiring reports", values: [false, false, true] },
+      { label: "Dedicated support", values: [false, false, true] },
+    ],
+  },
+]
+type Included = string | boolean

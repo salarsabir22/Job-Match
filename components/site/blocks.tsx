@@ -417,7 +417,7 @@ export function PageHero({
   eyebrow: string
   title: React.ReactNode
   lede: string
-  actions: React.ReactNode
+  actions?: React.ReactNode
   visual?: React.ReactNode
   extra?: React.ReactNode
 }) {
