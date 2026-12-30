@@ -14,7 +14,7 @@ export const EMPLOYER_PLANS: Plan[] = [
     name: "Pro",
     price: "Rs 5,499 / mo",
     note: "For growing teams",
-    items: ["Everything in Free", "Up to 5 recruiter seats", "Find people: search and invite students", "AI hiring assistant"],
+    items: ["15 open jobs", "Everything in Free", "Up to 5 recruiter seats", "Find people: search and invite students", "AI hiring assistant"],
     cta: { href: SITE.employerSignup, label: "Get Pro" },
     featured: true,
   },
@@ -32,7 +32,7 @@ export const PLAN_COMPARISON: { group: string; rows: { label: string; values: [I
   {
     group: "Jobs and team",
     rows: [
-      { label: "Open jobs at a time", values: ["3", "3", "Custom"] },
+      { label: "Open jobs at a time", values: ["3", "15", "Custom"] },
       { label: "Recruiter seats", values: ["1", "Up to 5", "Custom"] },
       { label: "Verified company page", values: [true, true, true] },
     ],
